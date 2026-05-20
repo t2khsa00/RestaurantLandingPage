@@ -1,0 +1,2639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fresh Elements — Restaurant & Bar · Pokhara</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Syne:wght@400;500;600;700;800&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+/* ══════════════════════════════════
+   RESET + TOKENS
+══════════════════════════════════ */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+
+:root{
+  --f:    #0b1c12;
+  --f2:   #122a1c;
+  --f3:   #1b3d28;
+  --f4:   #234d34;
+  --sage: #6b7c5a;
+  --moss: #4a5e3a;
+  --lime: #aed17e;
+  --gold: #c9a84c;
+  --cream:#f5f2eb;
+  --paper:#edeae1;
+  --lt:   #f0ece3;
+  --dim:  rgba(240,236,227,.42);
+
+  /* menu page */
+  --mb:   #f3f0e9;
+  --mb2:  #e8e4db;
+  --ms:   #ffffff;
+  --mi:   #191912;
+  --mi2:  #363628;
+  --mm:   #84816f;
+  --md:   #b4b0a4;
+  --mf:   #122a1c;
+  --ora:  #e06825;
+
+  --ser:'Cormorant Garamond',Georgia,serif;
+  --ui:'Syne',sans-serif;
+  --mo:'DM Mono',monospace;
+}
+
+body{font-family:var(--ui);background:var(--f);color:var(--lt);overflow-x:hidden;cursor:none;}
+
+/* grain */
+#grain{position:fixed;inset:0;z-index:8000;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='.042'/%3E%3C/svg%3E");
+  opacity:.6;}
+
+/* ══════════════════════════════════
+   CURSOR
+══════════════════════════════════ */
+#cur {position:fixed;width:7px;height:7px;border-radius:50%;background:var(--lime);pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:background .4s,transform .08s;}
+#cur2{position:fixed;width:30px;height:30px;border:1.5px solid rgba(174,209,126,.38);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:left .1s,top .1s,width .3s,height .3s,border-color .3s;}
+body.mm #cur{background:var(--ora);}
+body.mm #cur2{border-color:rgba(224,104,37,.4);}
+
+/* ══════════════════════════════════
+   WIPE TRANSITION
+══════════════════════════════════ */
+#wipe{position:fixed;inset:0;z-index:7500;background:var(--f2);transform:scaleX(0);transform-origin:left;pointer-events:none;}
+#wipe.wi{pointer-events:all;animation:wI .5s cubic-bezier(.76,0,.24,1) forwards;}
+#wipe.wo{pointer-events:all;animation:wO .5s cubic-bezier(.76,0,.24,1) forwards;}
+@keyframes wI{to{transform:scaleX(1);transform-origin:left}}
+@keyframes wO{from{transform:scaleX(1);transform-origin:right}to{transform:scaleX(0);transform-origin:right}}
+
+/* ══════════════════════════════════
+   PAGES
+══════════════════════════════════ */
+.page{display:none;}
+.page.on{display:block;}
+
+/* ══════════════════════════════════════════════════
+   ██  LANDING  ██
+══════════════════════════════════════════════════ */
+
+/* ── NAV ── */
+#lnav{
+  position:fixed;top:0;left:0;right:0;z-index:600;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:30px 60px;transition:all .5s;
+}
+#lnav.s{background:rgba(11,28,18,.94);backdrop-filter:blur(24px);padding:16px 60px;border-bottom:1px solid rgba(255,255,255,.05);}
+.llogo{font-family:var(--ser);font-size:18px;font-weight:600;letter-spacing:.06em;text-decoration:none;color:var(--lt);cursor:none;}
+.llogo em{font-style:italic;font-weight:300;color:var(--lime);}
+.lnav-links{display:flex;gap:44px;}
+.lnav-links a{font-size:10px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--dim);text-decoration:none;cursor:none;transition:color .3s;}
+.lnav-links a:hover{color:var(--lime);}
+.lnav-r{display:flex;align-items:center;gap:16px;}
+.lnav-loc{font-family:var(--mo);font-size:9px;letter-spacing:.18em;color:rgba(174,209,126,.35);}
+.lnav-mbtn{font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;padding:10px 22px;background:transparent;color:var(--lime);border:1.5px solid rgba(174,209,126,.3);cursor:none;font-family:var(--ui);transition:all .3s;display:flex;align-items:center;gap:8px;}
+.lnav-mbtn:hover{background:rgba(174,209,126,.1);border-color:var(--lime);}
+.lnav-res{font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;padding:10px 22px;background:var(--lime);color:var(--f);border:none;cursor:none;font-family:var(--ui);transition:all .3s;}
+.lnav-res:hover{background:#c5e590;}
+
+/* ══════════════════════════════════
+   ── HERO (DUAL WORLD) ──
+══════════════════════════════════ */
+#hero{min-height:100vh;position:relative;overflow:hidden;display:grid;grid-template-rows:1fr auto auto;}
+
+/* ── WORLD BACKGROUNDS ── */
+.hw-bg{position:absolute;inset:0;z-index:0;transition:opacity 1s cubic-bezier(.77,0,.18,1);}
+.hw-bg-rest{
+  background:
+    radial-gradient(ellipse 90% 110% at 75% 35%,#1e4530 0%,transparent 62%),
+    radial-gradient(ellipse 55% 65% at 18% 82%,#122a1c 0%,transparent 58%),
+    radial-gradient(ellipse 110% 75% at 58% 8%, #0e2519 0%,transparent 68%),
+    #060f09;
+  opacity:1;
+}
+.hw-bg-bar{
+  background:
+    radial-gradient(ellipse 90% 110% at 68% 38%,#2e1b07 0%,transparent 60%),
+    radial-gradient(ellipse 55% 65% at 18% 78%,#1c1006 0%,transparent 58%),
+    radial-gradient(ellipse 110% 70% at 55% 8%, #201508 0%,transparent 68%),
+    #070503;
+  opacity:0;
+}
+
+/* ── CURTAIN SWEEP ── */
+#hcurtain{
+  position:absolute;inset:0;z-index:60;pointer-events:none;
+  background:linear-gradient(105deg,#06090a 0%,#0a0e0f 45%,#0a0e0f 55%,#06090a 100%);
+  clip-path:inset(0 100% 0 0);
+  will-change:clip-path;
+}
+#hcurtain.go{animation:curtainGo .88s cubic-bezier(.76,0,.24,1) forwards;}
+@keyframes curtainGo{
+  0%  {clip-path:inset(0 100% 0 0%)}
+  45% {clip-path:inset(0 0%   0 0%)}
+  55% {clip-path:inset(0 0%   0 0%)}
+  100%{clip-path:inset(0 0%   0 100%)}
+}
+
+/* ── GHOST TEXT ── */
+.hero-ghost{position:absolute;inset:0;z-index:1;pointer-events:none;user-select:none;overflow:hidden;display:flex;flex-direction:column;justify-content:center;}
+.hgl{display:block;font-family:var(--ser);font-style:italic;font-weight:900;line-height:.84;letter-spacing:-.04em;white-space:nowrap;color:transparent;will-change:transform;}
+.hgl-1{font-size:clamp(150px,21vw,330px);-webkit-text-stroke:1.5px rgba(174,209,126,.075);animation:hd1 28s linear infinite;}
+.hgl-2{font-size:clamp(120px,17vw,265px);-webkit-text-stroke:1px   rgba(240,236,227,.038);animation:hd2 25s ease-in-out infinite;}
+.hgl-3{font-size:clamp(95px, 13vw,210px);-webkit-text-stroke:1px   rgba(174,209,126,.048);animation:hd3 20s linear infinite;}
+.hgl,.hgl-1,.hgl-2,.hgl-3{transition:-webkit-text-stroke-color .9s ease;}
+body.bm .hgl-1{-webkit-text-stroke-color:rgba(210,148,52,.09);}
+body.bm .hgl-2{-webkit-text-stroke-color:rgba(230,175,70,.04);}
+body.bm .hgl-3{-webkit-text-stroke-color:rgba(210,148,52,.055);}
+@keyframes hd1{0%{transform:translateX(0%)} 100%{transform:translateX(-50%)}}
+@keyframes hd2{0%{transform:translateX(-50%)} 100%{transform:translateX(0%)}}
+@keyframes hd3{0%{transform:translateX(0%)} 100%{transform:translateX(-50%)}}
+
+/* ── GRID LINES ── */
+.hero-gridlines{position:absolute;inset:0;z-index:1;pointer-events:none;}
+.hgr{position:absolute;left:0;right:0;height:1px;opacity:0;animation:aFU 1.5s ease forwards;transition:background 1s;}
+.hgr:nth-child(1){top:31%;animation-delay:.95s;background:linear-gradient(to right,transparent,rgba(174,209,126,.07) 20%,rgba(174,209,126,.07) 80%,transparent);}
+.hgr:nth-child(2){top:67%;animation-delay:1.15s;background:linear-gradient(to right,transparent,rgba(174,209,126,.07) 20%,rgba(174,209,126,.07) 80%,transparent);}
+body.bm .hgr{background:linear-gradient(to right,transparent,rgba(210,148,52,.08) 20%,rgba(210,148,52,.08) 80%,transparent) !important;}
+.hgv{position:absolute;top:0;bottom:0;left:50%;width:1px;opacity:0;animation:aFU 1.5s ease 1.25s forwards;transition:background 1s;
+  background:linear-gradient(to bottom,transparent,rgba(174,209,126,.06) 20%,rgba(174,209,126,.06) 80%,transparent);}
+body.bm .hgv{background:linear-gradient(to bottom,transparent,rgba(210,148,52,.07) 20%,rgba(210,148,52,.07) 80%,transparent);}
+
+/* ── TOGGLE ── */
+.htoggle-wrap{position:absolute;top:82px;left:60px;z-index:10;opacity:0;animation:aFU .8s ease .25s forwards;}
+.htoggle-lbl{font-family:var(--mo);font-size:8px;letter-spacing:.26em;text-transform:uppercase;color:rgba(240,236,227,.28);margin-bottom:9px;}
+.htoggle{display:inline-flex;position:relative;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.09);padding:3px;}
+.hto{font-family:var(--ui);font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;padding:9px 24px;background:transparent;border:none;cursor:none;color:rgba(240,236,227,.38);position:relative;z-index:2;transition:color .5s;}
+.hto.on{color:#0b1c12;}
+body.bm .hto.on{color:#0a0600;}
+.hto-pill{position:absolute;top:3px;bottom:3px;left:3px;z-index:1;background:var(--lime);transition:left .5s cubic-bezier(.77,0,.18,1),width .5s cubic-bezier(.77,0,.18,1),background .65s ease;}
+body.bm .hto-pill{background:#c8882a;}
+
+/* ── MAIN LAYOUT ── */
+.hero-content{grid-row:1;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:130px 60px 36px;position:relative;z-index:4;gap:40px;}
+.hero-l{}
+
+
+/* pill */
+.h-epill{display:inline-flex;align-items:center;gap:9px;border:1px solid rgba(174,209,126,.2);background:rgba(174,209,126,.07);padding:6px 14px 6px 9px;margin-bottom:20px;opacity:0;animation:aFU .8s ease .5s forwards;transition:border-color .8s,background .8s;}
+body.bm .h-epill{border-color:rgba(210,148,52,.28);background:rgba(210,148,52,.07);}
+.h-epill-dot{width:7px;height:7px;border-radius:50%;background:var(--lime);animation:ppulse 2.6s ease infinite;transition:background .8s;}
+body.bm .h-epill-dot{background:#c8882a;}
+@keyframes ppulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.6)}}
+.h-epill-txt{font-family:var(--mo);font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:var(--lime);transition:color .8s;}
+body.bm .h-epill-txt{color:#c8882a;}
+
+/* headline */
+.h1{font-family:var(--ser);font-size:clamp(48px,6vw,92px);font-weight:300;line-height:.93;letter-spacing:-.028em;color:var(--lt);position:relative;min-height:3.1em;}
+.h1w{position:absolute;top:0;left:0;width:100%;transition:opacity .48s ease,transform .48s ease;}
+.h1w.off{opacity:0;transform:translateY(18px);pointer-events:none;}
+.h1w.on{opacity:1;transform:translateY(0);}
+.hl{display:block;overflow:hidden;}
+.hl span{display:block;}
+/* entrance animation — restaurant only */
+.hw-r .hl:nth-child(1) span{transform:translateY(108%);animation:aLU .95s cubic-bezier(.16,1,.3,1) .55s forwards;}
+.hw-r .hl:nth-child(2) span{transform:translateY(108%);animation:aLU .95s cubic-bezier(.16,1,.3,1) .70s forwards;}
+.hw-r .hl:nth-child(3) span{transform:translateY(108%);animation:aLU .95s cubic-bezier(.16,1,.3,1) .85s forwards;}
+.hit{font-style:italic;font-weight:300;color:var(--lime);transition:color .8s;}
+body.bm .hit{color:#c8882a;}
+.hgw{color:transparent;-webkit-text-stroke:1.5px rgba(174,209,126,.22);font-weight:900;font-style:italic;filter:drop-shadow(0 0 42px rgba(174,209,126,.13));transition:-webkit-text-stroke-color .8s,filter .8s;}
+body.bm .hgw{-webkit-text-stroke-color:rgba(210,148,52,.28);filter:drop-shadow(0 0 42px rgba(210,148,52,.16));}
+
+/* sub */
+.h-sub{display:flex;align-items:flex-start;gap:14px;margin-top:18px;opacity:0;animation:aFU .9s ease .92s forwards;position:relative;min-height:60px;}
+.h-subl{width:2px;height:50px;background:linear-gradient(to bottom,var(--lime),transparent);flex-shrink:0;margin-top:5px;transition:background .8s;}
+body.bm .h-subl{background:linear-gradient(to bottom,#c8882a,transparent);}
+.h-subw{font-size:13px;font-weight:400;line-height:1.84;color:rgba(240,236,227,.5);max-width:276px;position:absolute;left:26px;transition:opacity .42s,transform .42s;}
+.h-subw.off{opacity:0;transform:translateY(9px);pointer-events:none;}
+.h-subw.on{opacity:1;transform:translateY(0);}
+
+/* ctas */
+
+.btn-pri{font-family:var(--ui);font-size:10px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;padding:16px 36px;background:var(--lime);color:var(--f);border:none;cursor:none;position:relative;overflow:hidden;transition:background .7s;}
+.btn-pri::after{content:'';position:absolute;inset:0;background:rgba(0,0,0,.13);transform:scaleX(0);transform-origin:left;transition:transform .4s;}
+.btn-pri:hover::after{transform:scaleX(1);}
+.btn-pri span{position:relative;z-index:1;}
+body.bm .btn-pri{background:#c8882a;}
+.btn-sec{font-family:var(--ui);font-size:10px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;padding:15px 36px;background:transparent;color:var(--lt);border:1px solid rgba(240,236,227,.14);cursor:none;transition:all .3s;}
+.btn-sec:hover{border-color:var(--lime);color:var(--lime);}
+body.bm .btn-sec:hover{border-color:#c8882a;color:#c8882a;}
+
+/* ── RIGHT COLUMN — clean rectangle image + outside floating cards ── */
+/* ══ HERO RIGHT — stacked image mosaic, no cards, clean ══ */
+.hero-r{
+  position:relative;
+  height:100%;
+  overflow:hidden;
+  opacity:0;
+  animation:aFU 1.2s cubic-bezier(.16,1,.3,1) .55s forwards;
+  -webkit-mask-image:linear-gradient(to right, transparent 0%, #000 8%);
+  mask-image:linear-gradient(to right, transparent 0%, #000 8%);
+}
+
+/* Single full-height image */
+.h-img-single{
+  position:absolute;inset:0;
+}
+.h-img-single img{
+  width:100%;height:100%;
+  object-fit:cover;display:block;
+  filter:saturate(.84) brightness(.72) contrast(1.1);
+  transform:scale(1.05);
+  transform-origin:60% 50%;
+  transition:opacity 1.1s ease;
+}
+body.bm .h-img-single img{
+  filter:saturate(.6) brightness(.62) contrast(1.15) sepia(.2);
+}
+
+/* Dark overlay — left heavy fade + bottom fade */
+.h-img-single::after{
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background:
+    linear-gradient(to right,  rgba(6,12,9,.72) 0%, rgba(6,12,9,.2) 32%, transparent 58%),
+    linear-gradient(to top,    rgba(6,12,9,.55) 0%, transparent 35%),
+    linear-gradient(to bottom, rgba(6,12,9,.3)  0%, transparent 25%);
+}
+
+/* Dot indicators — bottom right, very minimal */
+.h-dots{
+  position:absolute;bottom:18px;right:20px;
+  display:flex;gap:6px;z-index:10;
+}
+.h-dot{
+  width:18px;height:2px;border-radius:2px;
+  background:rgba(255,255,255,.2);
+  transition:background .4s,width .4s;
+  cursor:none;
+}
+.h-dot.on{ background:rgba(174,209,126,.75);width:28px; }
+body.bm .h-dot.on{ background:rgba(210,148,52,.75); }
+
+/* stats bar */
+.hero-sb{grid-row:2;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid rgba(174,209,126,.07);position:relative;z-index:4;opacity:0;animation:aFU .9s ease 1.12s forwards;margin:0 60px;transition:border-color .8s;}
+body.bm .hero-sb{border-color:rgba(210,148,52,.09);}
+.hsbc{padding:20px 0;display:flex;align-items:center;gap:14px;border-right:1px solid rgba(174,209,126,.06);padding-left:22px;position:relative;min-height:68px;transition:border-color .8s;}
+body.bm .hsbc{border-color:rgba(210,148,52,.07);}
+.hsbc:first-child{padding-left:0;}
+.hsbc:last-child{border-right:none;}
+.hsbn{font-family:var(--ser);font-size:clamp(32px,3.4vw,48px);font-weight:300;color:var(--lt);line-height:1;white-space:nowrap;}
+.hsbn em{font-style:italic;font-size:.64em;color:var(--lime);transition:color .8s;}
+body.bm .hsbn em{color:#c8882a;}
+.hsbl{font-size:13px;font-weight:600;color:rgba(240,236,227,.68);line-height:1.2;}
+.hsbs{font-family:var(--mo);font-size:7.5px;letter-spacing:.14em;text-transform:uppercase;color:rgba(240,236,227,.28);margin-top:3px;}
+.hsbw{display:flex;align-items:center;gap:14px;transition:opacity .42s,transform .42s;}
+.hsbw.off{opacity:0;transform:translateY(6px);pointer-events:none;position:absolute;}
+.hsbw.on{opacity:1;transform:translateY(0);position:relative;}
+
+/* ticker */
+.ticker{grid-row:3;height:40px;background:var(--f2);overflow:hidden;display:flex;align-items:center;position:relative;z-index:4;transition:background .9s;}
+body.bm .ticker{background:#110d05;}
+.ticker-t{display:flex;gap:48px;white-space:nowrap;animation:tick 26s linear infinite;}
+.ticker-t span{font-family:var(--mo);font-size:8.5px;letter-spacing:.22em;text-transform:uppercase;color:rgba(174,209,126,.37);flex-shrink:0;transition:color .8s;}
+.ticker-t span.ta{color:rgba(174,209,126,.64);}
+body.bm .ticker-t span{color:rgba(210,148,52,.37);}
+body.bm .ticker-t span.ta{color:rgba(210,148,52,.64);}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ── ABOUT STRIP ── */
+#about {
+  background: var(--cream);
+  color: var(--f);
+  position: relative;
+  overflow: hidden;
+}
+
+/* top marquee line */
+.ab-marquee {
+  background: var(--f);
+  height: 38px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+.ab-mq-track {
+  display: flex;
+  gap: 0;
+  white-space: nowrap;
+  animation: tick 28s linear infinite;
+  flex-shrink: 0;
+}
+.ab-mq-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 24px;
+  padding: 0 32px;
+  font-family: var(--ser);
+  font-size: 13px;
+  font-style: italic;
+  font-weight: 300;
+  color: rgba(174,209,126,.55);
+  letter-spacing: .04em;
+  flex-shrink: 0;
+}
+.ab-mq-dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: rgba(174,209,126,.3);
+  flex-shrink: 0;
+}
+
+/* main body */
+.ab-body {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  min-height: 0;
+}
+
+/* LEFT — founder story */
+.ab-left {
+  padding: 64px 52px 64px 60px;
+  border-right: 1px solid rgba(0,0,0,.08);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+}
+.ab-eye {
+  font-family: var(--mo);
+  font-size: 8.5px;
+  letter-spacing: .24em;
+  text-transform: uppercase;
+  color: var(--sage);
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-bottom: 20px;
+}
+.ab-eye::before { content: ''; width: 18px; height: 1px; background: var(--sage); }
+.ab-founder-name {
+  font-family: var(--ser);
+  font-size: clamp(32px, 3.5vw, 52px);
+  font-weight: 300;
+  line-height: 1.05;
+  color: var(--f);
+  margin-bottom: 18px;
+}
+.ab-founder-name em { font-style: italic; color: var(--moss); }
+.ab-founder-body {
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.88;
+  color: rgba(11,28,18,.55);
+  max-width: 340px;
+}
+/* the quote pull */
+.ab-quote {
+  margin-top: 28px;
+  padding-left: 18px;
+  border-left: 2px solid var(--lime);
+}
+.ab-quote-text {
+  font-family: var(--ser);
+  font-size: 17px;
+  font-style: italic;
+  font-weight: 300;
+  line-height: 1.6;
+  color: var(--moss);
+}
+.ab-quote-attr {
+  font-family: var(--mo);
+  font-size: 8px;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: rgba(11,28,18,.35);
+  margin-top: 8px;
+}
+
+/* CENTER — 4 pillars as bold numbers */
+.ab-center {
+  padding: 64px 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0;
+  border-right: 1px solid rgba(0,0,0,.08);
+  position: relative;
+}
+.ab-pillar {
+  padding: 22px 0;
+  border-bottom: 1px solid rgba(0,0,0,.07);
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  transition: background .3s;
+}
+.ab-pillar:last-child { border-bottom: none; }
+.ab-pillar:hover { background: rgba(11,28,18,.03); margin: 0 -16px; padding-left: 16px; padding-right: 16px; }
+.ab-pillar-num {
+  font-family: var(--ser);
+  font-size: clamp(38px, 4vw, 56px);
+  font-weight: 300;
+  line-height: 1;
+  color: var(--f);
+  flex-shrink: 0;
+  min-width: 90px;
+}
+.ab-pillar-num em { font-style: italic; color: var(--lime); font-size: .65em; }
+.ab-pillar-label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--f);
+  line-height: 1.3;
+  margin-bottom: 3px;
+}
+.ab-pillar-sub {
+  font-size: 11px;
+  font-weight: 400;
+  color: rgba(11,28,18,.45);
+  line-height: 1.5;
+}
+
+/* RIGHT — perks / unique selling points */
+.ab-right {
+  padding: 64px 60px 64px 44px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0;
+}
+.ab-perk {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 18px 0;
+  border-bottom: 1px solid rgba(0,0,0,.07);
+}
+.ab-perk:first-child { padding-top: 0; }
+.ab-perk:last-child { border-bottom: none; padding-bottom: 0; }
+.ab-perk-icon {
+  width: 36px;
+  height: 36px;
+  background: var(--f);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.ab-perk-title {
+  font-family: var(--ser);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--f);
+  margin-bottom: 4px;
+  line-height: 1.2;
+}
+.ab-perk-desc {
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.72;
+  color: rgba(11,28,18,.5);
+}
+
+/* bottom bar — hours + contact */
+.ab-bottom {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  border-top: 1px solid rgba(0,0,0,.08);
+}
+.ab-info-cell {
+  padding: 20px 24px;
+  border-right: 1px solid rgba(0,0,0,.07);
+}
+.ab-info-cell:last-child { border-right: none; }
+.ab-info-label {
+  font-family: var(--mo);
+  font-size: 7.5px;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: rgba(11,28,18,.35);
+  margin-bottom: 5px;
+}
+.ab-info-val {
+  font-family: var(--ser);
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--f);
+  line-height: 1.3;
+}
+.ab-info-val.highlight { color: var(--moss); font-style: italic; }
+
+@media(max-width:1060px) {
+  .ab-body { grid-template-columns: 1fr 1fr; }
+  .ab-right { grid-column: span 2; border-top: 1px solid rgba(0,0,0,.08); }
+}
+@media(max-width:700px) {
+  .ab-body { grid-template-columns: 1fr; }
+  .ab-right { grid-column: 1; }
+  .ab-left, .ab-center, .ab-right { padding: 48px 28px; border-right: none; border-bottom: 1px solid rgba(0,0,0,.08); }
+  .ab-bottom { grid-template-columns: 1fr 1fr; }
+}
+
+/* ── SHOWCASE SECTION ── */
+#sc{background:var(--f2);min-height:100vh;display:flex;flex-direction:column;position:relative;overflow:hidden;}
+
+.sc-bign{
+  position:absolute;font-family:var(--ser);font-size:clamp(260px,40vw,600px);
+  font-weight:300;font-style:italic;line-height:1;
+  color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.027);
+  pointer-events:none;user-select:none;top:50%;transform:translateY(-52%);
+  right:-40px;z-index:0;transition:opacity .7s;
+}
+
+.sc-top{
+  display:flex;align-items:flex-end;justify-content:space-between;
+  padding:68px 60px 0;position:relative;z-index:5;
+}
+.sc-eye{font-family:var(--mo);font-size:9px;letter-spacing:.26em;text-transform:uppercase;color:var(--lime);display:flex;align-items:center;gap:12px;}
+.sc-eye::before{content:'';width:22px;height:1px;background:var(--lime);}
+.sc-ttl{font-family:var(--ser);font-size:clamp(28px,3.2vw,46px);font-weight:300;color:var(--lt);margin-top:10px;}
+.sc-ttl em{font-style:italic;}
+.sc-season{font-family:var(--mo);font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:var(--dim);}
+
+.sc-stage{
+  flex:1;display:grid;grid-template-columns:290px 1fr 290px;
+  padding:0 60px;align-items:center;min-height:540px;position:relative;z-index:5;
+}
+
+/* left */
+.scl{padding-right:32px;}
+.scl-n{font-family:var(--mo);font-size:9px;letter-spacing:.22em;color:rgba(174,209,126,.45);margin-bottom:14px;transition:all .5s;}
+.scl-name{font-family:var(--ser);font-size:clamp(26px,2.8vw,42px);font-weight:400;line-height:1.05;color:var(--lt);margin-bottom:10px;transition:all .5s;}
+.scl-name em{font-style:italic;font-weight:300;color:var(--lime);}
+.scl-tag{display:inline-flex;align-items:center;gap:6px;font-family:var(--mo);font-size:8.5px;letter-spacing:.16em;text-transform:uppercase;border:1px solid rgba(255,255,255,.1);padding:4px 11px;margin-bottom:22px;transition:all .5s;}
+.scl-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0;}
+.scl-copy{font-size:13px;font-weight:400;line-height:1.88;color:var(--dim);max-width:240px;transition:all .5s;}
+
+/* center */
+.scc{position:relative;display:flex;align-items:center;justify-content:center;height:540px;}
+.sarc{position:absolute;border-radius:50%;top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none;}
+.sarc1{width:480px;height:480px;border:1px solid rgba(174,209,126,.07);}
+.sarc2{width:360px;height:360px;border:1px dashed rgba(174,209,126,.05);}
+.shalo{width:400px;height:400px;border-radius:50%;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none;transition:background .9s ease;}
+.stix{position:absolute;width:480px;height:480px;top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none;}
+.stk{position:absolute;width:1px;background:rgba(174,209,126,.18);transform-origin:bottom center;}
+
+#plt{position:absolute;width:320px;height:320px;top:50%;left:50%;transform:translate(-50%,-50%);will-change:transform,opacity;cursor:none;}
+.plt-shadow{position:absolute;bottom:-18px;left:50%;transform:translateX(-50%);width:220px;height:14px;background:radial-gradient(ellipse,rgba(0,0,0,.4) 0%,transparent 70%);filter:blur(6px);pointer-events:none;}
+.plt-img{width:100%;height:100%;border-radius:50%;overflow:hidden;position:relative;}
+.plt-img img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease;}
+#plt:hover .plt-img img{transform:scale(1.06);}
+.plt-rim{position:absolute;inset:-6px;border-radius:50%;border:1.5px solid transparent;transition:border-color .8s;pointer-events:none;}
+.plt-vig{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,transparent 50%,rgba(0,0,0,.2) 100%);pointer-events:none;}
+
+/* right */
+.scr{padding-left:32px;border-left:1px solid rgba(255,255,255,.07);}
+.scr-big{font-family:var(--ser);font-size:72px;font-weight:300;line-height:1;color:var(--lt);transition:all .5s;}
+.scr-stars{color:var(--gold);font-size:13px;letter-spacing:2px;}
+.scr-rev{font-family:var(--mo);font-size:8.5px;letter-spacing:.14em;color:rgba(174,209,126,.45);margin-top:3px;margin-bottom:22px;}
+.scr-rule{width:24px;height:1px;background:rgba(255,255,255,.12);margin-bottom:20px;}
+.scr-desc{font-size:13px;font-weight:400;line-height:1.88;color:var(--dim);margin-bottom:16px;max-width:220px;transition:all .5s;}
+.scr-cal{font-family:var(--mo);font-size:8.5px;letter-spacing:.18em;text-transform:uppercase;color:rgba(174,209,126,.45);margin-bottom:20px;}
+.scr-il{font-family:var(--mo);font-size:8px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.22);margin-bottom:8px;}
+.scr-chips{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:22px;}
+.scr-chip{font-size:9px;font-weight:500;letter-spacing:.06em;padding:3px 9px;border:1px solid rgba(255,255,255,.1);color:rgba(240,236,227,.5);}
+.scr-price{font-family:var(--ser);font-size:30px;font-weight:400;color:var(--lt);margin-bottom:3px;transition:all .5s;}
+.scr-chef{font-family:var(--mo);font-size:8.5px;letter-spacing:.14em;text-transform:uppercase;color:rgba(174,209,126,.5);}
+
+.sc-stage.xf .scl>*,.sc-stage.xf .scr>*{opacity:0;transform:translateY(8px);transition:opacity .3s,transform .3s;}
+.scl>*,.scr>*{transition:opacity .45s,transform .45s;}
+
+/* sc nav */
+.sc-nav{padding:0 60px 56px;border-top:1px solid rgba(255,255,255,.06);padding-top:26px;display:flex;align-items:center;position:relative;z-index:5;}
+.sc-arrs{display:flex;gap:2px;margin-right:36px;}
+.sc-arr{width:44px;height:44px;border:1px solid rgba(255,255,255,.1);background:transparent;color:var(--lt);font-size:20px;display:flex;align-items:center;justify-content:center;cursor:none;transition:all .3s;}
+.sc-arr:hover{background:var(--lime);color:var(--f);border-color:var(--lime);}
+.sc-arr:active{transform:scale(.9);}
+.sc-thumbs{display:flex;gap:14px;flex:1;}
+.sct{display:flex;align-items:center;gap:11px;padding:8px 0;cursor:none;flex:1;border-bottom:1.5px solid transparent;transition:border-color .3s;}
+.sct:hover{border-bottom-color:rgba(255,255,255,.18);}
+.sct.on{border-bottom-color:var(--lime);}
+.sct-img{width:40px;height:40px;border-radius:50%;overflow:hidden;flex-shrink:0;border:1.5px solid transparent;transition:border-color .4s;}
+.sct.on .sct-img{border-color:var(--lime);}
+.sct-img img{width:100%;height:100%;object-fit:cover;display:block;}
+.sct-info{min-width:0;}
+.sct-name{font-size:11px;font-weight:600;color:var(--lt);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.sct.on .sct-name,.sct:hover .sct-name{color:var(--lime);}
+.sct-tag{font-family:var(--mo);font-size:7.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-top:1px;}
+.sc-ctr{font-family:var(--ser);font-size:13px;color:var(--dim);margin-left:auto;}
+.sc-ctr strong{font-size:22px;font-weight:400;color:var(--lt);}
+
+/* ── EXPERIENCE ── */
+#exp{background:var(--f);overflow:hidden;}
+.exp-bar{padding:80px 60px 52px;display:flex;align-items:flex-end;justify-content:space-between;}
+.exp-h2{font-family:var(--ser);font-size:clamp(42px,5vw,70px);font-weight:300;line-height:1.02;color:var(--lt);}
+.exp-h2 em{font-style:italic;color:var(--lime);}
+.exp-sub{font-size:13px;font-weight:400;line-height:1.85;color:var(--dim);max-width:260px;}
+
+/* mosaic */
+.exp-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr;grid-template-rows:360px 240px;gap:3px;}
+.ec{position:relative;overflow:hidden;cursor:none;}
+.ec img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.7) brightness(.82);transition:transform .9s ease,filter .6s;}
+.ec:hover img{transform:scale(1.07);filter:saturate(.88) brightness(.94);}
+.ec-over{position:absolute;inset:0;background:linear-gradient(to top,rgba(11,28,18,.8) 0%,transparent 52%);display:flex;flex-direction:column;justify-content:flex-end;padding:24px;}
+.ec-lbl{font-family:var(--mo);font-size:8.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--lime);margin-bottom:5px;}
+.ec-name{font-family:var(--ser);font-size:20px;font-weight:400;color:var(--lt);line-height:1.2;}
+.ec-name em{font-style:italic;}
+/* tall cell */
+.ec.tall{grid-row:span 2;}
+
+/* ── STORY ── */
+#story{background:var(--f2);padding:130px 60px;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;position:relative;overflow:hidden;}
+.story-ghost{position:absolute;top:0;right:-20px;font-family:var(--ser);font-size:clamp(180px,27vw,440px);font-weight:300;font-style:italic;line-height:1;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.022);pointer-events:none;user-select:none;}
+.sk{font-family:var(--mo);font-size:9px;letter-spacing:.26em;text-transform:uppercase;color:var(--lime);display:flex;align-items:center;gap:12px;margin-bottom:26px;}
+.sk::before{content:'';width:20px;height:1px;background:var(--lime);}
+.sh2{font-family:var(--ser);font-size:clamp(38px,4.5vw,62px);font-weight:300;line-height:1.04;color:var(--lt);margin-bottom:26px;}
+.sh2 em{font-style:italic;color:var(--lime);}
+.sb{font-size:14px;font-weight:400;line-height:1.9;color:var(--dim);margin-bottom:18px;max-width:420px;}
+.sfacts{display:grid;grid-template-columns:1fr 1fr;gap:24px;border-top:1px solid rgba(255,255,255,.07);padding-top:24px;margin-top:8px;}
+.sfn{font-family:var(--ser);font-size:44px;font-weight:300;color:var(--lt);line-height:1;}
+.sfl{font-family:var(--mo);font-size:8px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);margin-top:3px;}
+.story-r{position:relative;}
+.story-img1{width:100%;aspect-ratio:.78;overflow:hidden;}
+.story-img1 img{width:100%;height:100%;object-fit:cover;filter:saturate(.78) brightness(.84);}
+.story-img2{position:absolute;bottom:-36px;left:-36px;width:176px;aspect-ratio:1;border:4px solid var(--f2);overflow:hidden;}
+.story-img2 img{width:100%;height:100%;object-fit:cover;filter:saturate(.72);}
+
+/* ── RESERVE ── */
+#res{background:var(--f);padding:130px 60px;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start;position:relative;overflow:hidden;}
+.res-ghost{position:absolute;bottom:-100px;right:-60px;font-family:var(--ser);font-size:clamp(180px,28vw,440px);font-weight:300;font-style:italic;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.03);pointer-events:none;user-select:none;}
+.rk{font-family:var(--mo);font-size:9px;letter-spacing:.26em;text-transform:uppercase;color:var(--lime);display:flex;align-items:center;gap:12px;margin-bottom:24px;}
+.rk::before{content:'';width:20px;height:1px;background:var(--lime);}
+.rh2{font-family:var(--ser);font-size:clamp(40px,4.8vw,66px);font-weight:300;line-height:1.04;color:var(--lt);margin-bottom:22px;}
+.rh2 em{font-style:italic;color:var(--lime);}
+.rsub{font-size:14px;font-weight:400;line-height:1.88;color:var(--dim);max-width:360px;margin-bottom:36px;}
+/* hours mini-grid */
+.rhours{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(255,255,255,.05);margin-top:0;}
+.rh-cell{background:var(--f2);padding:18px 20px;}
+.rh-day{font-family:var(--mo);font-size:8px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);margin-bottom:5px;}
+.rh-time{font-family:var(--ser);font-size:17px;font-weight:400;color:var(--lt);}
+.rh-time.special{color:var(--lime);}
+
+.rform{display:flex;flex-direction:column;gap:0;}
+.ri{width:100%;padding:18px 0 15px;background:transparent;border:none;border-bottom:1px solid rgba(255,255,255,.1);color:var(--lt);font-family:var(--ui);font-size:14px;font-weight:400;outline:none;cursor:none;transition:border-color .3s;}
+.ri::placeholder{color:rgba(240,236,227,.28);font-size:11px;letter-spacing:.14em;text-transform:uppercase;}
+.ri:focus{border-bottom-color:rgba(174,209,126,.5);}
+.ri option{background:var(--f2);}
+.rbtn{margin-top:28px;padding:17px 0;width:100%;background:var(--lime);color:var(--f);border:none;font-family:var(--ui);font-size:10px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;cursor:none;position:relative;overflow:hidden;}
+.rbtn::after{content:'';position:absolute;inset:0;background:var(--f3);transform:translateX(-101%);transition:transform .38s ease;}
+.rbtn:hover::after{transform:translateX(0);}
+.rbtn span{position:relative;z-index:1;}
+.rnote{font-family:var(--mo);font-size:8px;letter-spacing:.14em;color:rgba(240,236,227,.22);margin-top:12px;text-align:center;}
+
+/* ── FOOTER ── */
+footer{background:#080d09;padding:68px 60px 32px;border-top:1px solid rgba(255,255,255,.04);}
+.fg{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:52px;margin-bottom:52px;}
+.fbrand{font-family:var(--ser);font-size:18px;font-weight:400;color:rgba(240,236,227,.55);letter-spacing:.05em;margin-bottom:12px;}
+.fbrand em{font-style:italic;font-weight:300;}
+.fblurb{font-size:12px;font-weight:400;line-height:1.8;color:rgba(240,236,227,.22);max-width:230px;margin-bottom:22px;}
+.fsocs{display:flex;gap:14px;}
+.fsoc{font-family:var(--mo);font-size:8px;letter-spacing:.18em;text-transform:uppercase;color:rgba(174,209,126,.35);text-decoration:none;cursor:none;transition:color .3s;}
+.fsoc:hover{color:var(--lime);}
+.fhd{font-family:var(--mo);font-size:8px;letter-spacing:.22em;text-transform:uppercase;color:rgba(174,209,126,.45);margin-bottom:16px;}
+.fcol ul{list-style:none;}
+.fcol ul li{font-size:12px;font-weight:400;color:rgba(240,236,227,.26);margin-bottom:9px;line-height:1.6;}
+.fcol ul li a{color:inherit;text-decoration:none;cursor:none;transition:color .3s;}
+.fcol ul li a:hover{color:rgba(240,236,227,.6);}
+.fbot{display:flex;justify-content:space-between;padding-top:24px;border-top:1px solid rgba(255,255,255,.04);}
+.fcopy{font-family:var(--mo);font-size:8px;letter-spacing:.14em;color:rgba(240,236,227,.18);}
+
+/* ══════════════════════════════════════════════════
+   ██  MENU PAGE  ██
+══════════════════════════════════════════════════ */
+#pg-menu{background:var(--mb);}
+.mshell{width:100vw;height:100vh;display:grid;grid-template-rows:68px 1fr;overflow:hidden;}
+
+/* topbar */
+.mtop{display:flex;align-items:center;justify-content:space-between;padding:0 40px;background:var(--ms);border-bottom:1px solid rgba(0,0,0,.06);position:relative;z-index:100;transition:background .6s ease,border-color .6s ease;}
+.mtop-l{display:flex;align-items:center;gap:20px;}
+.mback{font-family:var(--ui);font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;background:none;border:none;color:var(--mm);cursor:none;display:flex;align-items:center;gap:6px;padding:0;transition:color .3s;}
+.mback:hover{color:var(--mi);}
+.mlogo{font-family:var(--ser);font-size:16px;font-weight:600;color:var(--mi);letter-spacing:.04em;text-decoration:none;cursor:none;}
+.mlogo em{font-style:italic;font-weight:300;color:var(--ora);}
+.mtabs{display:flex;gap:2px;background:var(--mb2);padding:4px;border-radius:40px;}
+.mtab{font-family:var(--ui);font-size:11px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;padding:7px 22px;border-radius:40px;border:none;background:transparent;color:var(--mm);cursor:none;transition:all .35s;}
+.mtab.on{background:var(--ora);color:#fff;box-shadow:0 4px 16px rgba(224,104,37,.32);}
+.mtab:not(.on):hover{color:var(--mi);background:rgba(0,0,0,.04);}
+.mtop-r{display:flex;align-items:center;gap:18px;}
+.mloc{font-family:var(--mo);font-size:9px;letter-spacing:.18em;color:var(--md);text-transform:uppercase;}
+/* favorites pill */
+.mfav-pill{display:flex;align-items:center;gap:8px;padding:8px 18px;border:1.5px solid rgba(0,0,0,.1);background:transparent;cursor:none;font-family:var(--ui);font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mi2);transition:all .3s;}
+.mfav-pill:hover{border-color:var(--ora);color:var(--ora);}
+.mfav-pill .fheart{font-size:14px;color:var(--ora);}
+.mfav-pill .fn{font-family:var(--ser);font-size:18px;font-weight:400;}
+
+/* main 3-col */
+.mmain{display:grid;grid-template-columns:290px 1fr 350px;height:100%;overflow:hidden;}
+
+/* LEFT */
+.ml{background:var(--ms);border-right:1px solid rgba(0,0,0,.055);display:flex;flex-direction:column;padding:36px 32px;overflow-y:auto;scrollbar-width:none;transition:background .6s ease,border-color .6s ease;}
+.ml::-webkit-scrollbar{display:none;}
+.ml-ctag{font-family:var(--mo);font-size:8.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--ora);margin-bottom:14px;display:flex;align-items:center;gap:8px;}
+.ml-ctag::before{content:'';width:14px;height:1px;background:var(--ora);}
+.ml-name{font-family:var(--ser);font-size:clamp(28px,3vw,44px);font-weight:400;line-height:.98;color:var(--mi);margin-bottom:10px;transition:all .5s;}
+.ml-name em{font-style:italic;font-weight:300;display:block;color:var(--ora);}
+.ml-div{width:28px;height:1.5px;background:var(--md);margin-bottom:14px;}
+.ml-desc{font-size:12px;font-weight:400;line-height:1.8;color:var(--mm);margin-bottom:28px;transition:all .4s;}
+.ml-filt-lbl{font-family:var(--mo);font-size:8px;letter-spacing:.2em;text-transform:uppercase;color:var(--md);margin-bottom:9px;}
+.ml-pills{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:32px;}
+.ml-pill{font-family:var(--ui);font-size:9.5px;font-weight:600;letter-spacing:.1em;padding:5px 12px;border:1.5px solid var(--mb2);background:transparent;color:var(--mm);cursor:none;transition:all .3s;}
+.ml-pill.on{border-color:var(--ora);color:var(--ora);background:rgba(224,104,37,.06);}
+.ml-pill:hover:not(.on){border-color:var(--mi2);color:var(--mi2);}
+
+/* stats 2×2 */
+.ml-stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:28px;padding:16px;background:var(--mb);}
+.ml-sv{font-family:var(--ser);font-size:24px;font-weight:400;color:var(--mi);line-height:1;transition:all .4s;}
+.ml-sl{font-family:var(--mo);font-size:7.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--md);margin-top:3px;}
+
+/* ingredients */
+.ml-il{font-family:var(--mo);font-size:8px;letter-spacing:.2em;text-transform:uppercase;color:var(--md);margin-bottom:9px;}
+.ml-chips{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:28px;}
+.ml-chip{font-size:9.5px;font-weight:500;letter-spacing:.06em;padding:4px 10px;border:1px solid var(--mb2);background:var(--mb);color:var(--mi2);border-radius:40px;transition:all .4s;}
+
+/* price block */
+.ml-price-row{margin-top:auto;padding-top:20px;border-top:1px solid var(--mb2);display:flex;align-items:center;justify-content:space-between;}
+.ml-price{font-family:var(--ser);font-size:34px;font-weight:300;color:var(--mi);transition:all .4s;}
+.ml-price-lbl{font-family:var(--mo);font-size:8px;letter-spacing:.16em;text-transform:uppercase;color:var(--md);margin-top:2px;}
+
+/* ══ CENTER STAGE ══ */
+.mc{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;background:var(--mb);transition:background .6s ease;
+}
+
+/* Giant ghost category word behind dish */
+.mc-bw{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-52%);
+  font-family:var(--ser);font-size:clamp(100px,18vw,220px);
+  font-weight:300;font-style:italic;line-height:1;
+  color:transparent;-webkit-text-stroke:1.5px var(--cgw,rgba(0,0,0,.055));
+  pointer-events:none;user-select:none;white-space:nowrap;
+  letter-spacing:-.04em;transition:-webkit-text-stroke-color .6s,opacity .4s;
+  z-index:0;
+}
+
+/* Decorative concentric rings — visible now, matched to accent */
+.marc{
+  position:absolute;border-radius:50%;top:50%;left:50%;
+  transform:translate(-50%,-50%);pointer-events:none;
+}
+.marc1{
+  width:clamp(340px,52vmin,500px);height:clamp(340px,52vmin,500px);
+  border:1px solid color-mix(in srgb,var(--ca) 18%,transparent);
+}
+.marc2{
+  width:clamp(260px,40vmin,380px);height:clamp(260px,40vmin,380px);
+  border:1px dashed color-mix(in srgb,var(--ca) 12%,transparent);
+}
+/* Third inner ring */
+.marc3{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  width:clamp(180px,27vmin,260px);height:clamp(180px,27vmin,260px);
+  border-radius:50%;
+  border:1px solid color-mix(in srgb,var(--ca) 8%,transparent);
+  pointer-events:none;
+}
+
+/* Glow under the dish */
+.mhalo{
+  position:absolute;bottom:14%;left:50%;transform:translateX(-50%);
+  width:clamp(200px,38vmin,340px);height:clamp(200px,38vmin,340px);
+  border-radius:50%;pointer-events:none;
+  transition:background .8s;
+  filter:blur(40px);z-index:1;opacity:.55;
+}
+
+/* ── DISH PLATE — back to beautiful CIRCLE like the reference ── */
+.mpw{
+  position:relative;
+  width:clamp(240px,38vmin,360px);
+  height:clamp(240px,38vmin,360px);
+  z-index:5;cursor:none;
+}
+.mp-shadow{
+  position:absolute;bottom:-20px;left:10%;right:10%;height:24px;
+  background:radial-gradient(ellipse,rgba(0,0,0,.22) 0%,transparent 70%);
+  filter:blur(12px);pointer-events:none;
+}
+.mp-img{
+  width:100%;height:100%;border-radius:50%;overflow:hidden;
+  position:relative;
+  box-shadow:0 24px 60px rgba(0,0,0,.2),0 6px 20px rgba(0,0,0,.12);
+  transition:box-shadow .5s;
+  border:4px solid rgba(255,255,255,.7);
+}
+.mp-img:hover{box-shadow:0 32px 80px rgba(0,0,0,.28),0 8px 28px rgba(0,0,0,.15);}
+.mp-img img{
+  width:100%;height:100%;object-fit:cover;display:block;
+  transition:transform .7s cubic-bezier(.25,.46,.45,.94);
+}
+.mpw:hover .mp-img img{transform:scale(1.08);}
+.mp-rim{
+  position:absolute;inset:-8px;border-radius:50%;
+  border:2px solid transparent;pointer-events:none;transition:border-color .7s;
+}
+.mp-vig{
+  position:absolute;inset:0;border-radius:50%;
+  background:radial-gradient(circle,transparent 45%,rgba(0,0,0,.12) 100%);
+  pointer-events:none;
+}
+
+/* Fav button — top right of circle */
+.mp-fav{
+  position:absolute;top:8px;right:8px;
+  width:44px;height:44px;border-radius:50%;
+  background:rgba(255,255,255,.95);border:1.5px solid rgba(0,0,0,.08);
+  display:flex;align-items:center;justify-content:center;
+  font-size:20px;cursor:none;z-index:10;
+  transition:all .3s cubic-bezier(.34,1.56,.64,1);
+  box-shadow:0 3px 12px rgba(0,0,0,.12);
+}
+.mp-fav:hover{transform:scale(1.15);}
+.mp-fav.favd{background:var(--ca);border-color:var(--ca);}
+.mp-fav.favd::after{content:'♥';font-size:18px;color:#fff;position:absolute;}
+.mp-fav:not(.favd)::after{content:'♡';font-size:18px;color:var(--ctm,#84816f);}
+
+/* Bottom info pill */
+.mc-strip{
+  position:absolute;bottom:24px;left:50%;transform:translateX(-50%);
+  display:flex;align-items:center;gap:8px;
+  background:rgba(255,255,255,.94);backdrop-filter:blur(16px);
+  padding:10px 20px;border-radius:40px;
+  box-shadow:0 4px 24px rgba(0,0,0,.1);white-space:nowrap;z-index:10;
+  transition:all .5s;
+}
+.mcs-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0;}
+.mcs-tag{font-family:var(--mo);font-size:8.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--ca);font-weight:700;}
+.mcs-name{font-family:var(--ser);font-size:14px;font-weight:600;color:var(--cti,#191912);}
+.mcs-sep{width:1px;height:14px;background:rgba(0,0,0,.12);margin:0 2px;}
+.mcs-chef{font-size:11px;font-weight:500;color:var(--ctm,#84816f);}
+
+/* Arrow buttons */
+.mcarr{
+  position:absolute;top:50%;transform:translateY(-50%);
+  width:40px;height:40px;border:1.5px solid rgba(0,0,0,.09);
+  background:rgba(255,255,255,.85);backdrop-filter:blur(8px);
+  color:var(--cti,#191912);font-size:17px;
+  display:flex;align-items:center;justify-content:center;
+  cursor:none;border-radius:50%;transition:all .3s;z-index:10;
+  box-shadow:0 4px 14px rgba(0,0,0,.08);
+}
+.mcarr:hover{background:var(--ca);color:#fff;border-color:var(--ca);transform:translateY(-50%) scale(1.1);}
+.mcarr.ml2{left:20px;}.mcarr.mr2{right:20px;}
+
+/* ══ RIGHT PANEL — clean card list ══ */
+.mr{
+  background:var(--ms);border-left:1px solid rgba(0,0,0,.055);
+  display:flex;flex-direction:column;overflow:hidden;
+  transition:background .6s ease,border-color .6s ease;
+}
+.mr-head{
+  padding:20px 24px 14px;border-bottom:1px solid rgba(0,0,0,.055);
+  display:flex;align-items:center;justify-content:space-between;flex-shrink:0;
+}
+.mr-ttl{font-family:var(--mo);font-size:8.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--ctd,#b4b0a4);}
+.mr-cnt{font-family:var(--ser);font-size:13px;font-weight:400;color:var(--cti,#191912);}
+.mr-cnt span{color:var(--ca);}
+.mr-sorts{
+  padding:10px 24px;display:flex;gap:5px;
+  border-bottom:1px solid rgba(0,0,0,.05);flex-shrink:0;flex-wrap:wrap;
+}
+.mr-sort{
+  font-family:var(--ui);font-size:8px;font-weight:700;letter-spacing:.14em;
+  text-transform:uppercase;padding:5px 11px;
+  border:1px solid rgba(0,0,0,.1);background:transparent;
+  color:var(--ctd,#b4b0a4);cursor:none;transition:all .25s;border-radius:2px;
+}
+.mr-sort.on{background:var(--ca);color:#fff;border-color:var(--ca);box-shadow:0 3px 10px color-mix(in srgb,var(--ca) 30%,transparent);}
+.mr-sort:hover:not(.on){border-color:var(--ctm,#84816f);color:var(--cti,#191912);}
+.mr-list{flex:1;overflow-y:auto;scrollbar-width:thin;scrollbar-color:rgba(0,0,0,.08) transparent;}
+.mr-list::-webkit-scrollbar{width:3px;}
+.mr-list::-webkit-scrollbar-thumb{background:rgba(0,0,0,.08);border-radius:3px;}
+
+/* Dish card row — inspired by reference */
+.dr{
+  display:flex;align-items:center;gap:14px;
+  padding:14px 24px;
+  border-bottom:1px solid rgba(0,0,0,.05);
+  cursor:none;position:relative;transition:background .25s;
+}
+.dr::after{
+  content:'';position:absolute;left:0;top:0;bottom:0;width:3px;
+  background:var(--ca);transform:scaleY(0);transform-origin:center;
+  transition:transform .3s cubic-bezier(.34,1.56,.64,1);
+}
+.dr:hover{background:var(--cs,rgba(224,104,37,.05));}
+.dr:hover::after,.dr.sel::after{transform:scaleY(1);}
+.dr.sel{background:var(--cs,rgba(224,104,37,.07));}
+
+/* Circular thumb — bigger, cleaner */
+.dr-th{
+  width:62px;height:62px;border-radius:50%;overflow:hidden;flex-shrink:0;
+  border:2.5px solid transparent;transition:border-color .3s;
+  box-shadow:0 4px 14px rgba(0,0,0,.12);
+}
+.dr.sel .dr-th,.dr:hover .dr-th{border-color:var(--ca);}
+.dr-th img{width:100%;height:100%;object-fit:cover;display:block;}
+
+/* info block */
+.dr-info{flex:1;min-width:0;}
+.dr-tag{
+  font-family:var(--mo);font-size:7px;letter-spacing:.18em;
+  text-transform:uppercase;margin-bottom:2px;
+  color:var(--ca);font-weight:600;
+}
+.dr-name{
+  font-family:var(--ser);font-size:15px;font-weight:600;
+  color:var(--cti,#191912);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  margin-bottom:2px;transition:color .3s;
+}
+.dr:hover .dr-name,.dr.sel .dr-name{color:var(--ca);}
+.dr-desc{
+  font-size:10.5px;color:var(--ctm,#84816f);line-height:1.45;
+  overflow:hidden;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;
+}
+
+/* meta — price + stars stacked */
+.dr-meta{display:flex;flex-direction:column;align-items:flex-end;gap:3px;flex-shrink:0;}
+.dr-price{font-family:var(--ser);font-size:15px;font-weight:700;color:var(--cti,#191912);white-space:nowrap;}
+.dr-stars{font-size:10px;color:var(--ca);letter-spacing:.5px;}
+.dr-kcal{font-family:var(--mo);font-size:7.5px;letter-spacing:.1em;color:var(--ctd,#b4b0a4);}
+
+/* fav heart on row */
+.dr-fav{
+  width:28px;height:28px;border-radius:50%;
+  border:1.5px solid rgba(0,0,0,.1);background:transparent;
+  color:rgba(0,0,0,.25);font-size:15px;
+  display:flex;align-items:center;justify-content:center;
+  cursor:none;transition:all .3s;flex-shrink:0;
+}
+.dr-fav:hover{border-color:var(--ca);color:var(--ca);transform:scale(1.12);}
+.dr-fav.favd{background:var(--cs);border-color:var(--ca);color:var(--ca);}
+
+/* plate swap */
+.mpw{transition:opacity .15s;}
+.mpw.sw{opacity:0;}
+@keyframes mpIn{from{opacity:0;transform:scale(.78) rotate(-8deg)}to{opacity:1;transform:scale(1) rotate(0deg)}}
+.mpw.pa{animation:mpIn .52s cubic-bezier(.22,.68,0,1.12) forwards;}
+
+/* FAVORITES OVERLAY */
+#fav-overlay{
+  position:fixed;inset:0;z-index:9100;
+  background:rgba(18,42,28,.92);backdrop-filter:blur(20px);
+  display:none;flex-direction:column;align-items:center;justify-content:center;
+}
+#fav-overlay.open{display:flex;}
+.fov-inner{background:var(--ms);width:min(520px,90vw);max-height:80vh;display:flex;flex-direction:column;overflow:hidden;}
+.fov-head{display:flex;align-items:center;justify-content:space-between;padding:24px 28px;border-bottom:1px solid var(--mb2);}
+.fov-title{font-family:var(--ser);font-size:26px;font-weight:400;color:var(--mi);}
+.fov-title em{font-style:italic;color:var(--ora);}
+.fov-close{width:36px;height:36px;border:1.5px solid var(--mb2);background:transparent;cursor:none;font-size:18px;color:var(--mm);display:flex;align-items:center;justify-content:center;transition:all .3s;}
+.fov-close:hover{background:var(--mi);color:#fff;border-color:var(--mi);}
+.fov-list{flex:1;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--mb2) transparent;}
+.fov-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:60px 24px;color:var(--mm);text-align:center;}
+.fov-empty .fe-ico{font-size:48px;margin-bottom:16px;opacity:.3;}
+.fov-empty p{font-size:13px;font-weight:400;line-height:1.7;max-width:240px;}
+.fov-item{display:flex;align-items:center;gap:16px;padding:14px 28px;border-bottom:1px solid var(--mb2);cursor:none;}
+.fov-th{width:52px;height:52px;border-radius:50%;overflow:hidden;flex-shrink:0;border:2px solid var(--mb2);}
+.fov-th img{width:100%;height:100%;object-fit:cover;display:block;}
+.fov-info{flex:1;min-width:0;}
+.fov-dname{font-family:var(--ser);font-size:15px;font-weight:600;color:var(--mi);}
+.fov-dcat{font-family:var(--mo);font-size:8px;letter-spacing:.16em;text-transform:uppercase;color:var(--mm);margin-top:3px;}
+.fov-dprice{font-family:var(--ser);font-size:16px;font-weight:400;color:var(--mi);white-space:nowrap;}
+.fov-rm{width:28px;height:28px;border-radius:50%;border:1.5px solid var(--mb2);background:transparent;cursor:none;font-size:14px;color:var(--mm);display:flex;align-items:center;justify-content:center;transition:all .3s;}
+.fov-rm:hover{background:rgba(224,104,37,.1);border-color:var(--ora);color:var(--ora);}
+.fov-foot{padding:18px 28px;border-top:1px solid var(--mb2);display:flex;align-items:center;justify-content:space-between;}
+.fov-foot-note{font-family:var(--mo);font-size:8.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--md);}
+.fov-clear{font-family:var(--ui);font-size:9.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;background:none;border:none;color:var(--mm);cursor:none;transition:color .3s;padding:0;}
+.fov-clear:hover{color:var(--ora);}
+
+/* ══════════════════════════════════
+   SCROLL REVEAL
+══════════════════════════════════ */
+.sr{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s ease;}
+.sr.vis{opacity:1;transform:translateY(0);}
+.sl{opacity:0;transform:translateX(-28px);transition:opacity .9s ease,transform .9s ease;}
+.sl.vis{opacity:1;transform:translateX(0);}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}.d4{transition-delay:.4s}
+
+/* ══════════════════════════════════
+   KEYFRAMES
+══════════════════════════════════ */
+@keyframes aFU{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes aFL{from{opacity:0;transform:translateX(20px)}to{opacity:1;transform:translateX(0)}}
+@keyframes aLU{to{transform:translateY(0)}}
+@keyframes aRI{from{opacity:0;clip-path:inset(0 100% 0 0)}to{opacity:1;clip-path:inset(0 0% 0 0)}}
+
+/* ══════════════════════════════════
+   RESPONSIVE
+══════════════════════════════════ */
+@media(max-width:1060px){.sc-stage{grid-template-columns:220px 1fr 220px}.mmain{grid-template-columns:220px 1fr 280px}}
+@media(max-width:860px){
+  .lnav-links,.hero-side-stats{display:none}
+  .hero-content{grid-template-columns:1fr;padding:120px 32px 32px}.hero-r{display:none}
+  .sc-stage{grid-template-columns:1fr}.scl,.scr{display:none}.scc{height:80vw;max-height:440px}
+  #plt{width:66vw;height:66vw;max-width:300px;max-height:300px}
+  .exp-grid{grid-template-columns:1fr 1fr}.ec.tall{grid-row:span 1}
+  #story{grid-template-columns:1fr;padding:80px 32px}.story-img2{display:none}
+  #res{grid-template-columns:1fr;padding:80px 32px}
+  footer{padding:56px 32px 28px}.fg{grid-template-columns:1fr 1fr;gap:32px}
+  .hero-content,.hero-bottom{padding-left:32px;padding-right:32px}
+  .sc-top,.sc-nav,.exp-bar{padding-left:32px;padding-right:32px}
+  #res{padding-left:32px;padding-right:32px}
+  .mmain{grid-template-columns:1fr}.ml,.mr{display:none}.mc{height:80vw;max-height:440px}
+  .mpw{width:66vw;height:66vw;max-width:300px;max-height:300px}
+  .mtabs{display:none}
+}
+@media(max-width:580px){.fg{grid-template-columns:1fr}.exp-grid{grid-template-columns:1fr}}
+
+/* ══════════════════════════════════════════════════════
+   BAR MODE — full-site amber/dark theme override
+   Applied via body.bm — smooth CSS transitions on all
+══════════════════════════════════════════════════════ */
+
+/* ── Global transition on key bg/color properties ── */
+#pg-land, #lnav, #about, #sc, #exp, #story, #res, footer,
+.ab-body, .ab-bottom, .ab-marquee,
+.sc-bign, .exp-bar, .exp-grid .ec img,
+.story-img1 img, .story-img2 img,
+.rform .ri, .rbtn,
+.foot-grid, .fbot {
+  transition: background .9s ease, border-color .8s ease, color .8s ease;
+}
+
+/* ── NAV ── */
+body.bm #lnav.s { background: rgba(12,8,3,.95); border-bottom-color: rgba(210,148,52,.08); }
+body.bm .llogo em { color: #c8882a; }
+body.bm .lnav-links a:hover { color: #c8882a; }
+body.bm .lnav-loc { color: rgba(210,148,52,.35); }
+body.bm .lnav-mbtn { color: #c8882a; border-color: rgba(210,148,52,.3); }
+body.bm .lnav-mbtn:hover { background: rgba(210,148,52,.1); border-color: #c8882a; }
+body.bm .lnav-res { background: #c8882a; color: #0b0800; }
+
+/* ── CURSOR ── */
+body.bm #cur  { background: #c8882a; }
+body.bm #cur2 { border-color: rgba(210,148,52,.4); }
+
+/* ── ABOUT STRIP ── */
+body.bm #about { background: #12100a; color: var(--lt); }
+body.bm .ab-marquee { background: #0d0b07; }
+body.bm .ab-mq-item { color: rgba(210,148,52,.5); }
+body.bm .ab-body { background: #12100a; }
+body.bm .ab-left, body.bm .ab-center, body.bm .ab-right { border-color: rgba(210,148,52,.09); }
+body.bm .ab-eye { color: #c8882a; }
+body.bm .ab-eye::before { background: #c8882a; }
+body.bm .ab-founder-name { color: var(--lt); }
+body.bm .ab-founder-name em { color: #c8882a; }
+body.bm .ab-founder-body { color: rgba(240,236,227,.45); }
+body.bm .ab-quote { border-left-color: #c8882a; }
+body.bm .ab-quote-text { color: #c8882a; }
+body.bm .ab-quote-attr { color: rgba(240,236,227,.3); }
+body.bm .ab-pillar { border-bottom-color: rgba(210,148,52,.08); }
+body.bm .ab-pillar:hover { background: rgba(210,148,52,.04); }
+body.bm .ab-pillar-num { color: var(--lt); }
+body.bm .ab-pillar-num em { color: #c8882a; }
+body.bm .ab-pillar-label { color: var(--lt); }
+body.bm .ab-pillar-sub { color: rgba(240,236,227,.42); }
+body.bm .ab-perk { border-bottom-color: rgba(210,148,52,.08); }
+body.bm .ab-perk-icon { background: #1e1608; }
+body.bm .ab-perk-title { color: var(--lt); }
+body.bm .ab-perk-desc { color: rgba(240,236,227,.42); }
+body.bm .ab-bottom { border-top-color: rgba(210,148,52,.1); background: #0d0b07; }
+body.bm .ab-info-cell { border-right-color: rgba(210,148,52,.07); }
+body.bm .ab-info-label { color: rgba(210,148,52,.45); }
+body.bm .ab-info-val { color: var(--lt); }
+body.bm .ab-info-val.highlight { color: #c8882a; }
+
+/* ── SHOWCASE (signature plates) ── */
+body.bm #sc { background: #100d07; }
+body.bm .sc-bign { -webkit-text-stroke-color: rgba(210,148,52,.03); }
+body.bm .sc-eye { color: #c8882a; }
+body.bm .sc-eye::before { background: #c8882a; }
+body.bm .scl-name em { color: #c8882a; }
+body.bm .scl-tag { border-color: rgba(210,148,52,.18); }
+body.bm .scr-big { color: var(--lt); }
+body.bm .sarc1 { border-color: rgba(210,148,52,.07); }
+body.bm .sarc2 { border-color: rgba(210,148,52,.05); }
+body.bm .shalo { background: radial-gradient(circle, rgba(210,148,52,.14) 0%, transparent 65%) !important; }
+body.bm .stk { background: rgba(210,148,52,.18); }
+body.bm .scr-chef { color: rgba(210,148,52,.5); }
+body.bm .sc-chip { border-color: rgba(210,148,52,.14); }
+body.bm .scr-rule { background: rgba(210,148,52,.2); }
+body.bm .scr-stars { color: #c8882a; }
+body.bm .scr-cal { color: rgba(210,148,52,.5); }
+body.bm .sc-arr:hover { background: #c8882a; border-color: #c8882a; }
+body.bm .sct.on { border-bottom-color: #c8882a; }
+body.bm .sct.on .sct-img { border-color: #c8882a; }
+body.bm .sct.on .sct-name, body.bm .sct:hover .sct-name { color: #c8882a; }
+body.bm .sc-ctr strong { color: var(--lt); }
+body.bm .sc-nav { border-top-color: rgba(210,148,52,.07); }
+body.bm .sc-season { color: rgba(210,148,52,.4); }
+/* Plate rim picks up accent in JS but also CSS fallback */
+body.bm .plt-rim { border-color: rgba(210,148,52,.45); }
+
+/* ── EXPERIENCE ── */
+body.bm #exp { background: #0c0a06; }
+body.bm .exp-h2 em { color: #c8882a; }
+body.bm .exp-sub { color: rgba(240,236,227,.4); }
+body.bm .ec img { filter: saturate(.65) brightness(.78) sepia(.25); }
+body.bm .ec:hover img { filter: saturate(.8) brightness(.88) sepia(.15); }
+body.bm .ec-lbl { color: #c8882a; }
+body.bm .ec-over { background: linear-gradient(to top, rgba(12,8,3,.85) 0%, transparent 55%); }
+
+/* ── STORY ── */
+body.bm #story { background: #100d07; }
+body.bm .story-ghost { -webkit-text-stroke-color: rgba(210,148,52,.022); }
+body.bm .sk { color: #c8882a; }
+body.bm .sk::before { background: #c8882a; }
+body.bm .sh2 em { color: #c8882a; }
+body.bm .sb { color: rgba(240,236,227,.42); }
+body.bm .sfn { color: var(--lt); }
+body.bm .sfacts { border-top-color: rgba(210,148,52,.1); }
+
+/* ── RESERVE ── */
+body.bm #res { background: #0c0a06; }
+body.bm .res-ghost { -webkit-text-stroke-color: rgba(210,148,52,.04); }
+body.bm .rk { color: #c8882a; }
+body.bm .rk::before { background: #c8882a; }
+body.bm .rh2 em { color: #c8882a; }
+body.bm .rsub { color: rgba(240,236,227,.42); }
+body.bm .rhours { background: rgba(210,148,52,.04); }
+body.bm .rh-cell { background: #16120a; }
+body.bm .rh-day { color: rgba(210,148,52,.45); }
+body.bm .rh-time { color: var(--lt); }
+body.bm .rh-time.special { color: #c8882a; }
+body.bm .ri { border-bottom-color: rgba(210,148,52,.18); color: var(--lt); }
+body.bm .ri:focus { border-bottom-color: rgba(210,148,52,.5); }
+body.bm .ri::placeholder { color: rgba(240,236,227,.25); }
+body.bm .rbtn { background: #c8882a; color: #0a0700; }
+body.bm .rbtn::after { background: #1e1608; }
+body.bm .rnote { color: rgba(240,236,227,.2); }
+
+/* ── FOOTER ── */
+body.bm footer { background: #080604; border-top-color: rgba(210,148,52,.05); }
+body.bm .fbrand { color: rgba(240,236,227,.5); }
+body.bm .fblurb { color: rgba(240,236,227,.2); }
+body.bm .fsoc:hover { color: #c8882a; }
+body.bm .fhd { color: rgba(210,148,52,.45); }
+body.bm .fcol ul li a:hover { color: rgba(240,236,227,.6); }
+body.bm .fbot { border-top-color: rgba(210,148,52,.05); }
+
+/* ── Scroll-reveal sections background ── */
+body.bm .sr, body.bm .sl { color: var(--lt); }
+
+
+
+/* ══════════════════════════════════════════════════════
+   MENU — REFINED CATEGORY THEME SYSTEM
+   Shared neutral base. Only accent shifts per category.
+══════════════════════════════════════════════════════ */
+
+/* ── Shared neutral tokens — always stable ── */
+#pg-menu {
+  --cpg: #FCF8F4;       /* page / shell background      */
+  --ctp: #FFFDFB;       /* panel background (L, R, top) */
+  --cti: #2E241E;       /* primary text                 */
+  --ctm: #8A7668;       /* muted text                   */
+  --ctd: #B5A49A;       /* dim text / labels            */
+  --cbr: #E9DDD2;       /* borders                      */
+  --cgw: rgba(46,36,30,.05); /* ghost word stroke       */
+
+  /* accent defaults (Lunch) */
+  --ca: #4E8B57;
+  --cs: #F2F8F1;
+}
+
+/* ── Apply shared tokens everywhere ── */
+#pg-menu                      { background: var(--cpg); }
+#pg-menu .mshell              { background: var(--cpg); }
+#pg-menu .mtop                { background: var(--ctp); border-bottom-color: var(--cbr); }
+#pg-menu .mlogo               { color: var(--cti); }
+#pg-menu .mlogo em            { color: var(--ca); }
+#pg-menu .mback               { color: var(--ctm); }
+#pg-menu .mback:hover         { color: var(--ca); }
+#pg-menu .mloc                { color: var(--ctd); }
+#pg-menu .mtabs               { background: var(--cpg); }
+#pg-menu .mtab                { color: var(--ctm); }
+#pg-menu .mtab:not(.on):hover { color: var(--cti); background: var(--cs); }
+#pg-menu .mtab.on             { background: var(--ca); color: #fff; box-shadow: 0 4px 14px color-mix(in srgb,var(--ca) 30%,transparent); }
+#pg-menu .ml                  { background: var(--ctp); border-right-color: var(--cbr); }
+#pg-menu .ml-ctag             { color: var(--ca); }
+#pg-menu .ml-ctag::before     { background: var(--ca); }
+#pg-menu .ml-name             { color: var(--cti); }
+#pg-menu .ml-name em          { color: var(--ca); }
+#pg-menu .ml-div              { background: var(--cbr); }
+#pg-menu .ml-desc             { color: var(--ctm); }
+#pg-menu .ml-pill             { border-color: var(--cbr); color: var(--ctm); background: transparent; }
+#pg-menu .ml-pill.on          { border-color: var(--ca); color: var(--ca); background: var(--cs); }
+#pg-menu .ml-pill:hover:not(.on) { border-color: var(--ctm); color: var(--cti); }
+#pg-menu .ml-stats            { background: var(--cpg); border: 1px solid var(--cbr); }
+#pg-menu .ml-sv               { color: var(--cti); }
+#pg-menu .ml-sl               { color: var(--ctd); }
+#pg-menu .ml-il               { color: var(--ctd); }
+#pg-menu .ml-chip             { border-color: var(--cbr); background: var(--cpg); color: var(--cti); }
+#pg-menu .ml-price-row        { border-top-color: var(--cbr); }
+#pg-menu .ml-price            { color: var(--cti); }
+#pg-menu .ml-price-lbl        { color: var(--ctd); }
+#pg-menu .mc                  { background: var(--cs); }
+#pg-menu .mc-bw               { -webkit-text-stroke-color: color-mix(in srgb,var(--ca) 10%,transparent); }
+#pg-menu .marc1               { border-color: color-mix(in srgb,var(--ca) 14%,transparent); }
+#pg-menu .marc2               { border-color: color-mix(in srgb,var(--ca) 9%,transparent); }
+#pg-menu .marc3               { border-color: color-mix(in srgb,var(--ca) 6%,transparent); }
+#pg-menu .mp-img              { border-color: rgba(255,255,255,.85); }
+#pg-menu .mp-fav.favd         { background: var(--ca); border-color: var(--ca); }
+#pg-menu .mp-rim              { border-color: color-mix(in srgb,var(--ca) 40%,transparent); }
+#pg-menu .mc-strip            { background: rgba(255,253,251,.94); }
+#pg-menu .mcs-tag             { color: var(--ca); }
+#pg-menu .mcs-name            { color: var(--cti); }
+#pg-menu .mcs-chef            { color: var(--ctm); }
+#pg-menu .mcs-sep             { background: var(--cbr); }
+#pg-menu .mcarr               { background: rgba(255,253,251,.88); border-color: var(--cbr); color: var(--cti); }
+#pg-menu .mcarr:hover         { background: var(--ca); border-color: var(--ca); color: #fff; }
+#pg-menu .mr                  { background: var(--ctp); border-left-color: var(--cbr); }
+#pg-menu .mr-head             { border-bottom-color: var(--cbr); }
+#pg-menu .mr-ttl              { color: var(--ctd); }
+#pg-menu .mr-cnt              { color: var(--cti); }
+#pg-menu .mr-cnt span         { color: var(--ca); }
+#pg-menu .mr-sorts            { border-bottom-color: var(--cbr); }
+#pg-menu .mr-sort             { border-color: var(--cbr); color: var(--ctm); }
+#pg-menu .mr-sort:hover:not(.on) { border-color: var(--ctm); color: var(--cti); }
+#pg-menu .mr-sort.on          { background: var(--ca); color: #fff; border-color: var(--ca); box-shadow: 0 2px 8px color-mix(in srgb,var(--ca) 28%,transparent); }
+#pg-menu .dr                  { border-bottom-color: var(--cbr); }
+#pg-menu .dr::after           { background: var(--ca); }
+#pg-menu .dr:hover            { background: var(--cs); }
+#pg-menu .dr.sel              { background: var(--cs); }
+#pg-menu .dr.sel .dr-th,
+#pg-menu .dr:hover .dr-th     { border-color: var(--ca); }
+#pg-menu .dr-tag              { color: var(--ca); }
+#pg-menu .dr-name             { color: var(--cti); }
+#pg-menu .dr:hover .dr-name,
+#pg-menu .dr.sel .dr-name     { color: var(--ca); }
+#pg-menu .dr-desc             { color: var(--ctm); }
+#pg-menu .dr-price            { color: var(--cti); }
+#pg-menu .dr-stars            { color: var(--ca); }
+#pg-menu .dr-kcal             { color: var(--ctd); }
+#pg-menu .dr-fav              { border-color: var(--cbr); color: var(--ctd); }
+#pg-menu .dr-fav:hover        { border-color: var(--ca); color: var(--ca); }
+#pg-menu .dr-fav.favd         { background: var(--cs); border-color: var(--ca); color: var(--ca); }
+#pg-menu .mfav-pill           { color: var(--cti); border-color: var(--cbr); }
+#pg-menu .mfav-pill:hover     { border-color: var(--ca); color: var(--ca); }
+#pg-menu .mfav-pill .fheart   { color: var(--ca); }
+
+/* ── Per-category: only accent changes ── */
+#pg-menu.cat-breakfast { --ca: #E67E3C; --cs: #FFF1E7; }
+#pg-menu.cat-lunch     { --ca: #4E8B57; --cs: #F2F8F1; }
+#pg-menu.cat-dinner    { --ca: #7A3048; --cs: #FAF1F4; }
+#pg-menu.cat-salads    { --ca: #6FAF63; --cs: #F4FAF2; }
+#pg-menu.cat-drinks    { --ca: #3AA7B8; --cs: #EFFBFC; }
+#pg-menu.cat-desserts  { --ca: #C85A7A; --cs: #FFF3F7; }
+
+
+/* ════════════════════════════════════════════════════════
+   MAIN PAGE REFINEMENTS
+   1. Light + shadow depth
+   2. Gold secondary accent
+   3. Text hierarchy
+   4. Micro UI effects
+════════════════════════════════════════════════════════ */
+
+/* ── 1. ROOT: add gold + depth tokens ── */
+:root {
+  --gold2:   #d4a843;          /* brighter gold for accents  */
+  --gold-dim: rgba(201,168,76,.35);
+  --lime-dim: rgba(174,209,126,.35);
+  --shadow-sm: 0 2px 12px rgba(0,0,0,.28);
+  --shadow-md: 0 8px 32px rgba(0,0,0,.36);
+  --shadow-lg: 0 20px 60px rgba(0,0,0,.48);
+  --glow-lime: 0 0 40px rgba(174,209,126,.12);
+  --glow-gold: 0 0 40px rgba(201,168,76,.14);
+}
+
+/* ── 2. NAV — blur glass + gold hover ── */
+#lnav { transition: all .5s, backdrop-filter .5s; }
+#lnav.s {
+  background: rgba(8,18,11,.88);
+  backdrop-filter: blur(28px) saturate(1.4);
+  -webkit-backdrop-filter: blur(28px) saturate(1.4);
+  border-bottom: 1px solid rgba(174,209,126,.08);
+  box-shadow: 0 1px 0 rgba(0,0,0,.3), 0 4px 24px rgba(0,0,0,.2);
+}
+.lnav-links a {
+  position: relative;
+  padding-bottom: 2px;
+}
+.lnav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -2px; left: 0; right: 100%;
+  height: 1px;
+  background: var(--gold2);
+  transition: right .35s ease;
+}
+.lnav-links a:hover { color: var(--gold2); }
+.lnav-links a:hover::after { right: 0; }
+
+.lnav-mbtn {
+  position: relative;
+  overflow: hidden;
+}
+.lnav-mbtn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(174,209,126,.08);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .35s ease;
+}
+.lnav-mbtn:hover::before { transform: scaleX(1); }
+
+/* ── 3. HERO DEPTH ── */
+/* Subtle inner shadow on hero to push content forward */
+#hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 55% 80% at 22% 55%, rgba(174,209,126,.04) 0%, transparent 65%),
+    radial-gradient(ellipse 40% 50% at 78% 30%, rgba(201,168,76,.03) 0%, transparent 60%);
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Gold secondary on hero headline — "Fresh." gets gold shimmer */
+.h1 .it {
+  /* gradient text: lime to gold */
+  background: linear-gradient(135deg, var(--lime) 0%, var(--gold2) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  filter: drop-shadow(0 0 24px rgba(201,168,76,.2));
+}
+body.bm .h1 .it {
+  background: linear-gradient(135deg, #c8882a 0%, var(--gold2) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Pill refined */
+.h-pill {
+  box-shadow: 0 0 0 1px rgba(174,209,126,.12), inset 0 1px 0 rgba(255,255,255,.04);
+}
+.h-epill-dot { box-shadow: 0 0 8px rgba(174,209,126,.5); }
+body.bm .h-epill-dot { box-shadow: 0 0 8px rgba(200,136,42,.5); }
+
+/* Hero image — richer shadow + gold glow on ::before */
+.hero-img-frame::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: 2px;
+  background: linear-gradient(145deg, rgba(201,168,76,.06) 0%, transparent 50%);
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Floating cards — deeper shadow + gold border tint on rating ── */
+.hcard-rating {
+  box-shadow: 0 24px 64px rgba(0,0,0,.55), 0 0 0 1px rgba(201,168,76,.08);
+  border-color: rgba(201,168,76,.15) !important;
+}
+.hcard-rating-num {
+  background: linear-gradient(135deg, var(--lt) 60%, var(--gold2) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.hcard-rating-stars { letter-spacing: 3px; text-shadow: 0 0 12px rgba(201,168,76,.5); }
+.hcard-open { box-shadow: 0 6px 20px rgba(174,209,126,.3); }
+.hcard-rev  { box-shadow: 0 12px 40px rgba(0,0,0,.4), 0 0 0 1px rgba(255,255,255,.05); }
+
+/* Stats bar — gold em highlights, divider glow ── */
+.hsb-cell { position: relative; }
+.hsb-cell::after {
+  content: '';
+  position: absolute;
+  right: 0; top: 20%; bottom: 20%;
+  width: 1px;
+  background: linear-gradient(to bottom, transparent, rgba(174,209,126,.12), transparent);
+}
+body.bm .hsb-cell::after { background: linear-gradient(to bottom, transparent, rgba(200,136,42,.12), transparent); }
+.hsb-cell:last-child::after { display: none; }
+.hsbn em { text-shadow: 0 0 20px rgba(174,209,126,.3); }
+body.bm .hsbn em { text-shadow: 0 0 20px rgba(200,136,42,.3); }
+
+/* ── 4. SHOWCASE — depth + gold secondary ── */
+#sc { box-shadow: inset 0 1px 0 rgba(255,255,255,.04); }
+
+/* Gold on price */
+.scr-price {
+  background: linear-gradient(135deg, var(--lt) 50%, var(--gold2) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+/* Rating number gold shimmer */
+.scr-big {
+  background: linear-gradient(135deg, var(--lt) 60%, var(--gold2) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Plate — deeper shadow, rim glow */
+.plt-img {
+  box-shadow: var(--shadow-lg), var(--glow-lime);
+}
+.plt-rim { filter: blur(.4px); }
+
+/* Thumb hover — glow ring */
+.sct.on .sct-img {
+  box-shadow: 0 0 0 2px var(--lime), 0 0 12px rgba(174,209,126,.35);
+}
+
+/* Arrows — gold hover */
+.sc-arr:hover {
+  background: var(--gold2);
+  border-color: var(--gold2);
+  color: var(--f);
+  box-shadow: 0 4px 16px rgba(201,168,76,.35);
+}
+
+/* Chip hover micro effect */
+.scr-chip {
+  transition: border-color .25s, color .25s, background .25s;
+  cursor: none;
+}
+.scr-chip:hover {
+  border-color: rgba(201,168,76,.35);
+  color: var(--gold2);
+  background: rgba(201,168,76,.04);
+}
+
+/* ── 5. ABOUT SECTION — depth on cream ── */
+#about {
+  box-shadow: inset 0 -1px 0 rgba(0,0,0,.06);
+}
+/* Pillar numbers — gold em */
+.ab-pillar-num em { color: var(--gold2); text-shadow: 0 0 16px rgba(201,168,76,.25); }
+/* Quote border gold */
+.ab-quote { border-left-color: var(--gold2); }
+.ab-quote-text { color: var(--moss); }
+/* Perk icon — gold shadow */
+.ab-perk-icon {
+  box-shadow: 0 4px 16px rgba(0,0,0,.25);
+  transition: transform .3s, box-shadow .3s;
+}
+.ab-perk:hover .ab-perk-icon {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0,0,0,.3);
+}
+/* Pillar hover — gold left border */
+.ab-pillar { border-left: 2px solid transparent; transition: background .3s, border-color .3s, padding .3s; }
+.ab-pillar:hover { border-left-color: var(--gold2); }
+
+/* ── 6. EXPERIENCE MOSAIC — hover effects ── */
+.ec { transition: transform .5s ease; }
+.ec:hover { transform: scale(1.01); z-index: 2; }
+.ec::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgba(201,168,76,0);
+  transition: border-color .4s;
+  pointer-events: none;
+  z-index: 3;
+}
+.ec:hover::after { border-color: rgba(201,168,76,.2); }
+/* Label gold on hover */
+.ec:hover .ec-lbl { color: var(--gold2); }
+
+/* ── 7. STORY SECTION ── */
+.sfn {
+  background: linear-gradient(135deg, var(--lt) 50%, var(--gold2) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+/* Story image — shadow depth */
+.story-img1 {
+  box-shadow: var(--shadow-lg);
+}
+.story-img2 {
+  box-shadow: 0 12px 40px rgba(0,0,0,.4);
+  border-color: var(--f2);
+}
+
+/* ── 8. RESERVE FORM — refined inputs ── */
+.ri {
+  border-bottom: 1px solid rgba(255,255,255,.12);
+  transition: border-color .3s, padding-left .3s;
+}
+.ri:focus {
+  border-bottom-color: var(--gold2);
+  padding-left: 4px;
+}
+.rbtn {
+  background: linear-gradient(135deg, var(--lime) 0%, #c5e590 100%);
+  box-shadow: 0 4px 20px rgba(174,209,126,.25);
+  letter-spacing: .24em;
+}
+.rbtn:hover { box-shadow: 0 6px 28px rgba(174,209,126,.38); }
+/* Hours cell — gold special time */
+.rh-cell {
+  transition: background .3s;
+}
+.rh-cell:hover { background: var(--f3); }
+.rh-time.special { text-shadow: 0 0 16px rgba(174,209,126,.3); }
+
+/* ── 9. TEXT HIERARCHY REFINEMENTS ── */
+/* Eyebrow labels — slightly more spaced, gold tint */
+.sk, .rk, .sc-eye, .story-kicker, .h-tag { letter-spacing: .3em; }
+
+/* Section headings — slightly tighter leading */
+.sh2, .rh2, .exp-h2 { line-height: 1.0; }
+
+/* Body copy — better tracking */
+.sb, .rsub, .exp-sub { letter-spacing: .01em; }
+
+/* ── 10. FOOTER — gold on hover ── */
+.fsoc:hover { color: var(--gold2); }
+.fcol ul li a:hover { color: rgba(240,236,227,.7); }
+.fbrand {
+  background: linear-gradient(135deg, rgba(240,236,227,.55) 0%, rgba(201,168,76,.6) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── 11. SCROLL REVEAL — spring easing ── */
+.sr { transition: opacity .9s cubic-bezier(.16,1,.3,1), transform .9s cubic-bezier(.16,1,.3,1); }
+.sl { transition: opacity .9s cubic-bezier(.16,1,.3,1), transform .9s cubic-bezier(.16,1,.3,1); }
+
+/* ── 12. MICRO GRAIN — richer on dark sections ── */
+#sc::after, #story::after, #res::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.028'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+}
+#sc, #story, #res { position: relative; }
+
+/* ── 13. BUTTONS — micro press effect ── */
+.btn-pri:active span, .rbtn:active span { transform: scale(.97); }
+.sc-arr:active { transform: scale(.88); }
+.lnav-res { transition: background .3s, box-shadow .3s; }
+.lnav-res:hover { box-shadow: 0 4px 16px rgba(174,209,126,.3); }
+
+/* ── 14. BAR MODE — gold accent shifts ── */
+body.bm .scr-price {
+  background: linear-gradient(135deg, var(--lt) 50%, #e8b84a 100%);
+  -webkit-background-clip: text; background-clip: text;
+}
+body.bm .scr-big {
+  background: linear-gradient(135deg, var(--lt) 60%, #e8b84a 100%);
+  -webkit-background-clip: text; background-clip: text;
+}
+body.bm .sfn {
+  background: linear-gradient(135deg, var(--lt) 50%, #e8b84a 100%);
+  -webkit-background-clip: text; background-clip: text;
+}
+body.bm .sc-arr:hover { background: #c8882a; border-color: #c8882a; box-shadow: 0 4px 16px rgba(200,136,42,.35); }
+body.bm .hcard-rating { border-color: rgba(200,136,42,.2) !important; }
+body.bm .hcard-open { box-shadow: 0 6px 20px rgba(200,136,42,.3); }
+
+</style>
+</head>
+<body>
+
+<div id="grain"></div>
+<div id="cur"></div>
+<div id="cur2"></div>
+<div id="wipe"></div>
+
+<!-- ════════════════════════════
+     LANDING PAGE
+════════════════════════════ -->
+<div id="pg-land" class="page on">
+
+  <!-- NAV -->
+  <nav id="lnav">
+    <a href="#" class="llogo">Fresh <em>Elements</em></a>
+    <div class="lnav-links">
+      <a href="#sc">Showcase</a>
+      <a href="#exp">Experience</a>
+      <a href="#story">Story</a>
+      <a href="#res">Reserve</a>
+    </div>
+    <div class="lnav-r">
+      <span class="lnav-loc">Lakeside · Pokhara</span>
+      <button class="lnav-mbtn" id="lGoMenu">Menu →</button>
+      <button class="lnav-res" id="lGoRes">Book Table</button>
+    </div>
+  </nav>
+
+      <!-- ═══ HERO — TWO WORLDS ═══ -->
+  <section id="hero">
+    <!-- BG layers -->
+    <div class="hw-bg hw-bg-rest" id="hwR"></div>
+    <div class="hw-bg hw-bg-bar"  id="hwB"></div>
+    <!-- Curtain -->
+    <div id="hcurtain"></div>
+    <!-- Ghost text -->
+    <div class="hero-ghost" aria-hidden="true">
+      <span class="hgl hgl-1" id="hg1">Fresh Elements &nbsp;&nbsp; Fresh Elements &nbsp;&nbsp; Fresh Elements &nbsp;&nbsp;</span>
+      <span class="hgl hgl-2" id="hg2">Restaurant &nbsp;&nbsp; Pokhara &nbsp;&nbsp; Garden Dining &nbsp;&nbsp; Restaurant &nbsp;&nbsp; Pokhara &nbsp;&nbsp;</span>
+      <span class="hgl hgl-3" id="hg3">Fresh Food &nbsp;&nbsp; No MSG &nbsp;&nbsp; Organic &nbsp;&nbsp; Fresh Food &nbsp;&nbsp; No MSG &nbsp;&nbsp;</span>
+    </div>
+    <!-- Grid lines -->
+    <div class="hero-gridlines" aria-hidden="true">
+      <div class="hgr"></div><div class="hgr"></div><div class="hgv"></div>
+    </div>
+    <!-- TOGGLE -->
+    <div class="htoggle-wrap">
+      <div class="htoggle-lbl">Choose your experience</div>
+      <div class="htoggle" id="htoggle">
+        <div class="hto-pill" id="htpill"></div>
+        <button class="hto on" id="htoR">Restaurant</button>
+        <button class="hto"    id="htoB">The Longest Bar</button>
+      </div>
+    </div>
+    <!-- CONTENT -->
+    <div class="hero-content">
+      <!-- LEFT -->
+      <div class="hero-l">
+        <div class="h-epill">
+          <div class="h-epill-dot"></div>
+          <span class="h-epill-txt" id="hept">Open Now &middot; Street 16, Lakeside Pokhara</span>
+        </div>
+        <!-- Headlines -->
+        <h1 class="h1">
+          <div class="h1w hw-r on">
+            <span class="hl"><span>Tasty.</span></span>
+            <span class="hl"><span><span class="hit">Fresh.</span></span></span>
+            <span class="hl"><span><span class="hgw">From the Heart.</span></span></span>
+          </div>
+          <div class="h1w hw-b off">
+            <span class="hl"><span>Nepal&rsquo;s</span></span>
+            <span class="hl"><span><span class="hit">Longest</span></span></span>
+            <span class="hl"><span><span class="hgw">Bar. Pokhara.</span></span></span>
+          </div>
+        </h1>
+        <!-- Sub copy -->
+        <div class="h-sub">
+          <div class="h-subl"></div>
+          <p class="h-subw on"  id="hswR">The best place in Pokhara to enjoy healthy organic dishes &mdash; fresh from the farm, no MSG, minimal oil, and twenty years of culinary craft.</p>
+          <p class="h-subw off" id="hswB">Step into Nepal&rsquo;s longest bar &mdash; cocktails crafted by mixologists, European wines imported directly, and live music every single night.</p>
+        </div>
+        <!-- CTAs -->
+
+      </div>
+      <!-- RIGHT -->
+      <!-- RIGHT — stacked image mosaic, clean, no clutter -->
+      <div class="hero-r" id="heroR">
+        <div class="h-img-single" id="hImgSingle">
+          <img id="hImgSrc"
+            src="https://media.base44.com/images/public/69b9933ee84cb00030210c12/6e4912ae1_generated_image.png"
+            alt="Fresh Elements dining">
+        </div>
+        <div class="h-dots" id="hDots"></div>
+      </div>
+    </div>
+    <!-- STATS BAR -->
+    <div class="hero-sb">
+      <div class="hsbc">
+        <div class="hsbw on"  id="srA"><div class="hsbn">20<em>+</em></div><div><div class="hsbl">Years of Craft</div><div class="hsbs">Est. in Pokhara</div></div></div>
+        <div class="hsbw off" id="sbA"><div class="hsbn" style="font-size:clamp(16px,1.8vw,24px)">Nepal&rsquo;s<em>&hairsp;Longest</em></div><div><div class="hsbl">Bar in Nepal</div><div class="hsbs">A landmark</div></div></div>
+      </div>
+      <div class="hsbc">
+        <div class="hsbw on"  id="srB"><div class="hsbn">0</div><div><div class="hsbl">MSG or Chemicals</div><div class="hsbs">Always 100% natural</div></div></div>
+        <div class="hsbw off" id="sbB"><div class="hsbn">50<em>+</em></div><div><div class="hsbl">Cocktail Varieties</div><div class="hsbs">Crafted nightly</div></div></div>
+      </div>
+      <div class="hsbc">
+        <div class="hsbw on"  id="srC"><div class="hsbn">4<em>lvl</em></div><div><div class="hsbl">Dining Environments</div><div class="hsbs">Garden &middot; Rooftop &middot; Bar &middot; Lounge</div></div></div>
+        <div class="hsbw off" id="sbC"><div class="hsbn"><em>Live</em></div><div><div class="hsbl">Music Every Night</div><div class="hsbs">From dusk till midnight</div></div></div>
+      </div>
+      <div class="hsbc">
+        <div class="hsbw on"  id="srD"><div class="hsbn">7<em>days</em></div><div><div class="hsbl">Open Every Day</div><div class="hsbs">7:00 AM &ndash; Midnight</div></div></div>
+        <div class="hsbw off" id="sbD"><div class="hsbn"><em>Euro</em></div><div><div class="hsbl">Wines Imported</div><div class="hsbs">Direct from Europe</div></div></div>
+      </div>
+    </div>
+    <!-- TICKER -->
+    <div class="ticker"><div class="ticker-t">
+      <span class="ta">Organic &middot; No MSG</span><span>&middot;</span><span>Open Daily 7am &ndash; Midnight</span><span>&middot;</span><span class="ta">Nepal&rsquo;s Longest Bar</span><span>&middot;</span><span>Lava Stone Grilled</span><span>&middot;</span><span class="ta">Street 16, Lakeside Pokhara</span><span>&middot;</span><span>Live Music Every Night</span><span>&middot;</span><span class="ta">Continental &middot; Nepalese &middot; Italian &middot; Chinese &middot; Indian</span><span>&middot;</span><span>+977-61455744</span><span>&middot;</span>
+      <span class="ta">Organic &middot; No MSG</span><span>&middot;</span><span>Open Daily 7am &ndash; Midnight</span><span>&middot;</span><span class="ta">Nepal&rsquo;s Longest Bar</span><span>&middot;</span><span>Lava Stone Grilled</span><span>&middot;</span><span class="ta">Street 16, Lakeside Pokhara</span><span>&middot;</span><span>Live Music Every Night</span><span>&middot;</span><span class="ta">Continental &middot; Nepalese &middot; Italian &middot; Chinese &middot; Indian</span><span>&middot;</span><span>+977-61455744</span><span>&middot;</span>
+    </div></div>
+  </section>
+
+<!-- ABOUT STRIP -->
+  <section id="about">
+    <div class="ab-marquee">
+      <div class="ab-mq-track">
+        <span class="ab-mq-item">No Added MSG<span class="ab-mq-dot"></span></span>
+        <span class="ab-mq-item">Farm to Table<span class="ab-mq-dot"></span></span>
+        <span class="ab-mq-item">Nepal's Longest Bar<span class="ab-mq-dot"></span></span>
+        <span class="ab-mq-item">Michelin-Inspired<span class="ab-mq-dot"></span></span>
+        <span class="ab-mq-item">Lava Stone Grill<span class="ab-mq-dot"></span></span>
+        <span class="ab-mq-item">100% Organic<span class="ab-mq-dot"></span></span>
+        <span class="ab-mq-item">Open 7 Days<span class="ab-mq-dot"></span></span>
+        <span class="ab-mq-item">Live Music Daily<span class="ab-mq-dot"></span></span>
+        <span class="ab-mq-item">No Added MSG<span class="ab-mq-dot"></span></span>
+        <span class="ab-mq-item">Farm to Table<span class="ab-mq-dot"></span></span>
+        <span class="ab-mq-item">Nepal's Longest Bar<span class="ab-mq-dot"></span></span>
+        <span class="ab-mq-item">Michelin-Inspired<span class="ab-mq-dot"></span></span>
+        <span class="ab-mq-item">Lava Stone Grill<span class="ab-mq-dot"></span></span>
+        <span class="ab-mq-item">100% Organic<span class="ab-mq-dot"></span></span>
+        <span class="ab-mq-item">Open 7 Days<span class="ab-mq-dot"></span></span>
+        <span class="ab-mq-item">Live Music Daily<span class="ab-mq-dot"></span></span>
+      </div>
+    </div>
+    <div class="ab-body">
+      <!-- LEFT: founder -->
+      <div class="ab-left sr">
+        <div class="ab-eye">The Founder</div>
+        <div class="ab-founder-name">Chef<br><em>Ramesh Karki</em></div>
+        <p class="ab-founder-body">Over 20 years ago, Ramesh moved to Japan and began a culinary career spanning continents — from Tokyo kitchens to Michelin-starred restaurants across the world. He arrived at one unshakeable truth.</p>
+        <div class="ab-quote">
+          <div class="ab-quote-text">"The best meals are prepared with only fresh, organic ingredients. Chemicals are never necessary."</div>
+          <div class="ab-quote-attr">Ramesh Karki · Founder, Fresh Elements</div>
+        </div>
+      </div>
+      <!-- CENTER: numbers -->
+      <div class="ab-center sr d1">
+        <div class="ab-pillar">
+          <div class="ab-pillar-num">20<em>+</em></div>
+          <div>
+            <div class="ab-pillar-label">Years of Culinary Craft</div>
+            <div class="ab-pillar-sub">From Tokyo to the heart of Lakeside</div>
+          </div>
+        </div>
+        <div class="ab-pillar">
+          <div class="ab-pillar-num">#1</div>
+          <div>
+            <div class="ab-pillar-label">Rated in Pokhara</div>
+            <div class="ab-pillar-sub">Leader on every major review platform</div>
+          </div>
+        </div>
+        <div class="ab-pillar">
+          <div class="ab-pillar-num">0</div>
+          <div>
+            <div class="ab-pillar-label">MSG or Artificial Additives</div>
+            <div class="ab-pillar-sub">Every dish — clean, natural, honest</div>
+          </div>
+        </div>
+        <div class="ab-pillar">
+          <div class="ab-pillar-num">4<em>lvl</em></div>
+          <div>
+            <div class="ab-pillar-label">Unique Dining Environments</div>
+            <div class="ab-pillar-sub">Garden, Rooftop, Bar & Cinema Lounge</div>
+          </div>
+        </div>
+      </div>
+      <!-- RIGHT: perks -->
+      <div class="ab-right sr d2">
+        <div class="ab-perk">
+          <div class="ab-perk-icon">🌿</div>
+          <div>
+            <div class="ab-perk-title">100% Organic Ingredients</div>
+            <div class="ab-perk-desc">Vegetables washed with filtered water. Every ingredient sourced with intent — no shortcuts, no substitutes.</div>
+          </div>
+        </div>
+        <div class="ab-perk">
+          <div class="ab-perk-icon">🔥</div>
+          <div>
+            <div class="ab-perk-title">Lava Stone Grill</div>
+            <div class="ab-perk-desc">Our signature technique. Volcanic lava locks in natural juices — minimal oil, maximum flavour.</div>
+          </div>
+        </div>
+        <div class="ab-perk">
+          <div class="ab-perk-icon">🍷</div>
+          <div>
+            <div class="ab-perk-title">Nepal's Longest Bar</div>
+            <div class="ab-perk-desc">European wines imported directly. Classic cocktails and original concoctions crafted nightly.</div>
+          </div>
+        </div>
+        <div class="ab-perk">
+          <div class="ab-perk-icon">🎵</div>
+          <div>
+            <div class="ab-perk-title">Live Music Every Day</div>
+            <div class="ab-perk-desc">Film screenings, live performances, and an atmosphere that shifts with the hour — every single day.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- bottom info bar -->
+    <div class="ab-bottom">
+      <div class="ab-info-cell">
+        <div class="ab-info-label">Address</div>
+        <div class="ab-info-val">Street No. 16<br>Lakeside, Pokhara</div>
+      </div>
+      <div class="ab-info-cell">
+        <div class="ab-info-label">Hours</div>
+        <div class="ab-info-val">Mon – Sun<br>7:00 AM – Midnight</div>
+      </div>
+      <div class="ab-info-cell">
+        <div class="ab-info-label">Reservations</div>
+        <div class="ab-info-val">+977-61455744</div>
+      </div>
+      <div class="ab-info-cell">
+        <div class="ab-info-label">Cuisine</div>
+        <div class="ab-info-val highlight">Continental · Nepalese<br>Italian · Chinese · Indian</div>
+      </div>
+      <div class="ab-info-cell">
+        <div class="ab-info-label">Our Promise</div>
+        <div class="ab-info-val highlight">No MSG · No Chemicals<br>Always Fresh</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SHOWCASE -->
+  <section id="sc">
+    <div class="sc-bign" id="scBgN">1</div>
+    <div class="sc-top">
+      <div><div class="sc-eye">Signature Plates</div><div class="sc-ttl">The <em>Edit</em> — 2025</div></div>
+      <div class="sc-season">Season in Motion</div>
+    </div>
+    <div class="sc-stage" id="scStage">
+      <div class="scl" id="scL">
+        <div class="scl-n" id="scN">01 / 05</div>
+        <div class="scl-name" id="scName">Salmon <em>Bowl</em></div>
+        <div class="scl-tag" id="scTag"><span class="scl-dot" id="scDot" style="background:#e8c97e"></span><span id="scTT">Signature</span></div>
+        <div class="scl-copy" id="scCopy">A considered composition — oceanic, acidic, herbaceous. Sourced within 48 hours and assembled with intent.</div>
+      </div>
+      <div class="scc">
+        <div class="sarc sarc1"></div><div class="sarc sarc2"></div>
+        <div class="shalo" id="scHalo"></div>
+        <div class="stix" id="scTix"></div>
+        <div id="plt">
+          <div class="plt-shadow"></div>
+          <div class="plt-img"><img id="pltImg" src="" alt=""><div class="plt-vig"></div></div>
+          <div class="plt-rim" id="pltRim"></div>
+        </div>
+      </div>
+      <div class="scr" id="scR">
+        <div class="scr-big" id="scRat">4.8</div>
+        <div class="scr-stars">★★★★★</div>
+        <div class="scr-rev" id="scRev">312 reviews</div>
+        <div class="scr-rule"></div>
+        <div class="scr-desc" id="scDesc">Wild-caught salmon over seasoned rice with avocado, edamame &amp; sesame miso dressing.</div>
+        <div class="scr-cal" id="scCal">480 kcal</div>
+        <div class="scr-il">Key Ingredients</div>
+        <div class="scr-chips" id="scChips"></div>
+        <div class="scr-price" id="scPrice">NPR 850</div>
+        <div class="scr-chef" id="scChef">Chef Rajan Sharma</div>
+      </div>
+    </div>
+    <div class="sc-nav">
+      <div class="sc-arrs"><button class="sc-arr" id="sPrev">←</button><button class="sc-arr" id="sNext">→</button></div>
+      <div class="sc-thumbs" id="scThumbs"></div>
+      <div class="sc-ctr"><strong id="scCN">1</strong> / <span id="scCO">5</span></div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="exp">
+    <div class="exp-bar sr">
+      <div><h2 class="exp-h2">The <em>Space.</em></h2></div>
+      <p class="exp-sub">Garden courtyard, rooftop at sunset, intimate bar. Three moods — one address in Lakeside.</p>
+    </div>
+    <div class="exp-grid">
+      <div class="ec tall">
+        <img src="https://media.base44.com/images/public/69b9933ee84cb00030210c12/6e4912ae1_generated_image.png" alt="Garden">
+        <div class="ec-over"><div class="ec-lbl">Garden Courtyard</div><div class="ec-name">Open-Air <em>Dining</em></div></div>
+      </div>
+      <div class="ec">
+        <img src="https://media.base44.com/images/public/69b9933ee84cb00030210c12/c07d9e559_generated_image.png" alt="Signature">
+        <div class="ec-over"><div class="ec-lbl">Signature Cuisine</div><div class="ec-name"><em>Crafted</em> Plates</div></div>
+      </div>
+      <div class="ec">
+        <img src="https://media.base44.com/images/public/69b9933ee84cb00030210c12/ab1fc3da6_generated_image.png" alt="Fresh">
+        <div class="ec-over"><div class="ec-lbl">Farm Fresh</div><div class="ec-name">Garden <em>Harvest</em></div></div>
+      </div>
+      <div class="ec">
+        <img src="https://media.base44.com/images/public/69b9933ee84cb00030210c12/6ae22d7e0_generated_image.png" alt="Premium">
+        <div class="ec-over"><div class="ec-lbl">Chef's Table</div><div class="ec-name"><em>Tasting</em> Menu</div></div>
+      </div>
+      <div class="ec">
+        <img src="https://media.base44.com/images/public/69b9933ee84cb00030210c12/779859261_generated_image.png" alt="Wellness">
+        <div class="ec-over"><div class="ec-lbl">Wellness Bar</div><div class="ec-name">Morning <em>Ritual</em></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STORY -->
+  <section id="story">
+    <div class="story-ghost">0</div>
+    <div class="story-l sr">
+      <div class="sk">Our Philosophy</div>
+      <h2 class="sh2">Where the<br><em>mountain</em><br>meets the plate.</h2>
+      <p class="sb">Fresh Elements began as a single question: what does it mean to cook honestly in Pokhara? Not a recipe — a relationship. With the farms above Lakeside, with the seasons that govern what grows, with the discipline to serve only what is ready.</p>
+      <p class="sb">Every ingredient arrives with a name and a story. No imported shortcuts. No manufactured nostalgia.</p>
+      <div class="sfacts">
+        <div><div class="sfn">8+</div><div class="sfl">Years in Lakeside</div></div>
+        <div><div class="sfn">24</div><div class="sfl">Partner Farms</div></div>
+        <div><div class="sfn">0</div><div class="sfl">Imported Produce</div></div>
+        <div><div class="sfn">4.9</div><div class="sfl">Google Rating</div></div>
+      </div>
+    </div>
+    <div class="story-r sl d2">
+      <div class="story-img1"><img src="https://media.base44.com/images/public/69b9933ee84cb00030210c12/6e4912ae1_generated_image.png" alt="Craft"></div>
+      <div class="story-img2"><img src="https://media.base44.com/images/public/69b9933ee84cb00030210c12/ab1fc3da6_generated_image.png" alt="Garden"></div>
+    </div>
+  </section>
+
+  <!-- RESERVE -->
+  <section id="res">
+    <div class="res-ghost">→</div>
+    <div class="sr">
+      <div class="rk">Reserve Your Table</div>
+      <h2 class="rh2">A seat is<br><em>waiting.</em></h2>
+      <p class="rsub">We hold a small number of tables for walk-ins. For the rooftop and Chef's Table, advance booking is essential.</p>
+      <div class="rhours">
+        <div class="rh-cell"><div class="rh-day">Mon – Fri</div><div class="rh-time">8:00 – 22:30</div></div>
+        <div class="rh-cell"><div class="rh-day">Saturday</div><div class="rh-time">8:00 – 23:00</div></div>
+        <div class="rh-cell"><div class="rh-day">Sunday</div><div class="rh-time">9:00 – 22:00</div></div>
+        <div class="rh-cell"><div class="rh-day">Happy Hour</div><div class="rh-time special">16:00 – 19:00</div></div>
+      </div>
+    </div>
+    <div class="sr d2">
+      <div class="rform">
+        <input class="ri" type="text" placeholder="Full Name">
+        <input class="ri" type="email" placeholder="Email Address">
+        <input class="ri" type="tel" placeholder="Phone Number">
+        <input class="ri" type="date" style="color-scheme:dark">
+        <select class="ri"><option value="" disabled selected>Party Size</option><option>1–2 Guests</option><option>3–4 Guests</option><option>5–6 Guests</option><option>7+ Private Event</option></select>
+        <select class="ri"><option value="" disabled selected>Seating Preference</option><option>Garden Courtyard</option><option>Rooftop</option><option>Chef's Table</option><option>Indoor</option></select>
+        <button class="rbtn"><span>Confirm Reservation</span></button>
+        <p class="rnote">Confirmation within 2 hours · <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="6d05080101022d0b1f081e05080108000803191e43031d">[email&#160;protected]</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="fg">
+      <div>
+        <div class="fbrand">Fresh <em>Elements</em></div>
+        <p class="fblurb">Restaurant & Bar · Lakeside-6 · Pokhara, Nepal. Open daily. Garden, rooftop, and private dining.</p>
+        <div class="fsocs"><a href="#" class="fsoc">Instagram</a><a href="#" class="fsoc">Facebook</a><a href="#" class="fsoc">TikTok</a></div>
+      </div>
+      <div class="fcol"><div class="fhd">Navigate</div><ul><li><a href="#sc">Showcase</a></li><li><a href="#exp">Experience</a></li><li><a href="#story">Story</a></li><li><a href="#res">Reserve</a></li></ul></div>
+      <div class="fcol"><div class="fhd">Hours</div><ul><li>Mon–Fri 8:00–22:30</li><li>Saturday 8:00–23:00</li><li>Sunday 9:00–22:00</li><li style="color:rgba(174,209,126,.5);margin-top:6px">Happy Hour 16:00–19:00</li></ul></div>
+      <div class="fcol"><div class="fhd">Contact</div><ul><li>Lakeside-6, Pokhara</li><li>Gandaki Province, Nepal</li><li style="margin-top:6px">+977 61 466 XXX</li><li><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="58303d343437183e2a3d2b303d343d353d362c2b763628">[email&#160;protected]</a></li></ul></div>
+    </div>
+    <div class="fbot"><span class="fcopy">© 2025 Fresh Elements Restaurant & Bar · All rights reserved</span><span class="fcopy">Design-led hospitality · Pokhara</span></div>
+  </footer>
+</div>
+
+<!-- ════════════════════════════
+     MENU PAGE
+════════════════════════════ -->
+<div id="pg-menu" class="page cat-lunch">
+  <!-- favorites overlay -->
+  <div id="fav-overlay">
+    <div class="fov-inner">
+      <div class="fov-head">
+        <div class="fov-title">My <em>Favourites</em></div>
+        <button class="fov-close" id="favClose">✕</button>
+      </div>
+      <div class="fov-list" id="favList"></div>
+      <div class="fov-foot">
+        <span class="fov-foot-note" id="favCount">0 items saved</span>
+        <button class="fov-clear" id="favClear">Clear all</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="mshell">
+    <!-- topbar -->
+    <header class="mtop">
+      <div class="mtop-l">
+        <button class="mback" id="mBack">← Back</button>
+        <a href="#" class="mlogo">Fresh <em>Elements</em></a>
+      </div>
+      <div class="mtabs" id="mTabs"></div>
+      <div class="mtop-r">
+        <span class="mloc">Lakeside · Pokhara</span>
+        <button class="mfav-pill" id="openFav">
+          <span class="fheart">♥</span>
+          Favourites
+          <span class="fn" id="favN">0</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="mmain">
+      <!-- LEFT -->
+      <aside class="ml" id="mleft">
+        <div class="ml-ctag" id="mlCtag">Lunch</div>
+        <div class="ml-name" id="mlName">Salmon<em>Bowl</em></div>
+        <div class="ml-div"></div>
+        <div class="ml-desc" id="mlDesc">Wild-caught salmon over seasoned rice with avocado, edamame &amp; sesame miso.</div>
+        <div class="ml-pills" id="mlPills"></div>
+        <div class="ml-stats">
+          <div><div class="ml-sv" id="mlRat">4.8</div><div class="ml-sl">Rating</div></div>
+          <div><div class="ml-sv" id="mlCal">480</div><div class="ml-sl">Calories</div></div>
+          <div><div class="ml-sv" id="mlTime">18</div><div class="ml-sl">Prep min</div></div>
+          <div><div class="ml-sv" id="mlRevs">312</div><div class="ml-sl">Reviews</div></div>
+        </div>
+        <div class="ml-il">Key Ingredients</div>
+        <div class="ml-chips" id="mlChips"></div>
+        <div class="ml-price-row">
+          <div>
+            <div class="ml-price" id="mlPrice">NPR 850</div>
+            <div class="ml-price-lbl">per serving</div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- CENTER — large circle dish + decorative rings -->
+      <section class="mc" id="mcenter">
+        <!-- Ghost category word -->
+        <div class="mc-bw" id="mcBw">Salmon</div>
+        <!-- Concentric rings -->
+        <div class="marc marc1"></div>
+        <div class="marc marc2"></div>
+        <div class="marc3"></div>
+        <!-- Colour halo glow -->
+        <div class="mhalo" id="mHalo"></div>
+        <!-- Circle dish -->
+        <div class="mpw" id="mpw">
+          <div class="mp-shadow"></div>
+          <div class="mp-img" id="mpImg">
+            <img id="mdImg" src="" alt="Featured Dish">
+            <div class="mp-vig"></div>
+          </div>
+          <div class="mp-rim" id="mpRim"></div>
+          <button class="mp-fav" id="mpFav" title="Save to favourites"></button>
+        </div>
+        <!-- Arrow nav -->
+        <button class="mcarr ml2" id="mArrL">←</button>
+        <button class="mcarr mr2" id="mArrR">→</button>
+        <!-- Bottom pill -->
+        <div class="mc-strip">
+          <div class="mcs-dot" id="mcsDot" style="background:#e8c97e"></div>
+          <span class="mcs-tag" id="mcsTag">Signature</span>
+          <div class="mcs-sep"></div>
+          <span class="mcs-name" id="mcsName">Salmon Bowl</span>
+          <div class="mcs-sep"></div>
+          <span class="mcs-chef" id="mcsChef">Chef Rajan Sharma</span>
+        </div>
+      </section>
+
+      <!-- RIGHT — clean dish card list -->
+      <aside class="mr">
+        <div class="mr-head">
+          <span class="mr-ttl">On the Menu</span>
+          <span class="mr-cnt"><span id="mrActive">1</span>&thinsp;/&thinsp;<span id="mrTotal">5</span></span>
+        </div>
+        <div class="mr-sorts" id="mrSorts">
+          <button class="mr-sort on" data-s="all">All</button>
+          <button class="mr-sort" data-s="popular">Popular</button>
+          <button class="mr-sort" data-s="veg">Veg</button>
+          <button class="mr-sort" data-s="non-veg">Non-Veg</button>
+        </div>
+        <div class="mr-list" id="mrList"></div>
+      </aside>
+    </div>
+  </div>
+</div>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+'use strict';
+
+/* ── cursor ── */
+const C1=document.getElementById('cur'),C2=document.getElementById('cur2');
+document.addEventListener('mousemove',e=>{
+  C1.style.left=e.clientX+'px';C1.style.top=e.clientY+'px';
+  setTimeout(()=>{C2.style.left=e.clientX+'px';C2.style.top=e.clientY+'px';},80);
+});
+function hov(el){if(!el)return;el.addEventListener('mouseenter',()=>{C2.style.width='44px';C2.style.height='44px';});el.addEventListener('mouseleave',()=>{C2.style.width='30px';C2.style.height='30px';});}
+
+/* ── router ── */
+let curPage='land';
+const wipe=document.getElementById('wipe');
+function goTo(pg){
+  if(pg===curPage)return;
+  wipe.className='wi';
+  setTimeout(()=>{
+    document.getElementById('pg-land').classList.toggle('on',pg==='land');
+    document.getElementById('pg-menu').classList.toggle('on',pg==='menu');
+    document.body.classList.toggle('mm',pg==='menu');
+    if(pg==='land')window.scrollTo(0,0);
+    if(pg==='menu')menuBoot();
+    curPage=pg;
+    wipe.className='wo';
+    setTimeout(()=>{wipe.className='';},520);
+  },510);
+}
+var el=document.getElementById('lGoMenu');if(el){el.addEventListener('click',()=>goTo('menu'));hov(el);}
+var el2=document.getElementById('lGoRes');if(el2){el2.addEventListener('click',()=>{if(curPage==='land')document.getElementById('res').scrollIntoView({behavior:'smooth'});});hov(el2);}
+document.getElementById('mBack').addEventListener('click',()=>goTo('land'));hov(document.getElementById('mBack'));
+
+/* ── landing nav scroll ── */
+const lnav=document.getElementById('lnav');
+window.addEventListener('scroll',()=>{if(curPage==='land')lnav.classList.toggle('s',scrollY>60);});
+
+/* ── scroll reveal ── */
+const ro=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');ro.unobserve(e.target);}});},{threshold:.1});
+document.querySelectorAll('.sr,.sl').forEach(el=>ro.observe(el));
+
+/* ══════════════════════════════
+   SHARED DISH DATA
+══════════════════════════════ */
+const DISHES=[
+  {id:1,a:'Salmon',b:'Bowl',tag:'Signature',tc:'#e8c97e',acc:'#4ecdc4',rat:4.8,rev:312,cal:480,prep:18,price:'NPR 850',chef:'Chef Rajan Sharma',img:'https://media.base44.com/images/public/69b9933ee84cb00030210c12/c07d9e559_generated_image.png',desc:'Wild-caught salmon over seasoned rice with avocado, edamame & sesame miso dressing.',ingr:['Salmon','Avocado','Edamame','Sushi Rice','Sesame Miso'],copy:'A considered composition — oceanic, acidic, herbaceous. Sourced within 48 hours.',cat:'lunch',sort:['all','popular']},
+  {id:2,a:'Lamb',b:'Steak',tag:"Chef's Special",tc:'#c8a85c',acc:'#e8896a',rat:4.9,rev:218,cal:720,prep:35,price:'NPR 1,450',chef:'Chef Arjun Thapa',img:'https://media.base44.com/images/public/69b9933ee84cb00030210c12/6e4912ae1_generated_image.png',desc:'Slow-braised Himalayan lamb with golden roasted potatoes & rosemary red wine jus.',ingr:['Himalayan Lamb','Potato','Rosemary','Red Wine Jus'],copy:'Volcanic stone sear. Rosemary from the courtyard. Discipline of heat, rest, restraint.',cat:'dinner',sort:['all','premium','popular']},
+  {id:3,a:'Garden',b:'Salad',tag:'Farm Fresh',tc:'#7bc67e',acc:'#7bc67e',rat:4.7,rev:405,cal:220,prep:10,price:'NPR 550',chef:'Chef Sita Gurung',img:'https://media.base44.com/images/public/69b9933ee84cb00030210c12/ab1fc3da6_generated_image.png',desc:'Seasonal organic greens, edible flowers, microgreens & house herb vinaigrette.',ingr:['Seasonal Greens','Edible Flowers','Microgreens','Herb Vinaigrette'],copy:'Everything picked this morning. Nothing imported. A plate that changes with the week.',cat:'lunch',sort:['all','veg','popular']},
+  {id:4,a:'Smoothie',b:'Bowl',tag:'Vegan',tc:'#c47eb5',acc:'#c47eb5',rat:4.6,rev:527,cal:310,prep:8,price:'NPR 620',chef:'Chef Puja Rana',img:'https://media.base44.com/images/public/69b9933ee84cb00030210c12/779859261_generated_image.png',desc:'Açaí & dragon fruit blend topped with tropical fruits, granola & chia seeds.',ingr:['Açaí','Dragon Fruit','Granola','Chia Seeds','Honey'],copy:'Formulated with intent. Balanced to the gram. Beautiful enough to pause before eating.',cat:'breakfast',sort:['all','veg','popular']},
+  {id:5,a:'Truffle',b:'Chicken',tag:'Premium',tc:'#c8a85c',acc:'#c8a85c',rat:4.9,rev:189,cal:540,prep:25,price:'NPR 1,100',chef:'Chef Rajan Sharma',img:'https://media.base44.com/images/public/69b9933ee84cb00030210c12/6ae22d7e0_generated_image.png',desc:'Pan-seared free-range chicken with black truffle mushroom cream & asparagus.',ingr:['Free-range Chicken','Black Truffle','Asparagus','Mushroom Cream'],copy:'The rarest ingredient from Himalayan foothills. Minimal intervention. Maximum presence.',cat:'dinner',sort:['all','premium','new']},
+];
+
+/* ══════════════════════════════
+   LANDING SHOWCASE
+══════════════════════════════ */
+(()=>{
+  // ticks
+  const tc=document.getElementById('scTix');
+  for(let i=0;i<32;i++){
+    const t=document.createElement('div');t.className='stk';
+    const a=i*(360/32),rad=239,aa=(a-90)*Math.PI/180;
+    const x=240+rad*Math.cos(aa),y=240+rad*Math.sin(aa),h=i%8===0?13:i%4===0?7:4.5;
+    t.style.cssText=`left:${x-.5}px;top:${y-h}px;height:${h}px;transform:rotate(${a}deg);opacity:${i%8===0?.38:i%4===0?.16:.08}`;
+    tc.appendChild(t);
+  }
+
+  let sc=0,busy=false;
+  const plt=document.getElementById('plt'),pImg=document.getElementById('pltImg'),pRim=document.getElementById('pltRim'),scH=document.getElementById('scHalo'),bgN=document.getElementById('scBgN'),stage=document.getElementById('scStage');
+  const refs={n:document.getElementById('scN'),nm:document.getElementById('scName'),dot:document.getElementById('scDot'),tt:document.getElementById('scTT'),cp:document.getElementById('scCopy'),rat:document.getElementById('scRat'),rev:document.getElementById('scRev'),desc:document.getElementById('scDesc'),cal:document.getElementById('scCal'),chips:document.getElementById('scChips'),price:document.getElementById('scPrice'),chef:document.getElementById('scChef'),cn:document.getElementById('scCN'),co:document.getElementById('scCO')};
+  refs.co.textContent=DISHES.length;
+
+  function apD(d){
+    const i=DISHES.indexOf(d),idx=String(i+1).padStart(2,'0');
+    refs.n.textContent=`${idx} / 0${DISHES.length}`;
+    refs.nm.innerHTML=`${d.a} <em>${d.b}</em>`;
+    refs.dot.style.background=d.tc;refs.tt.textContent=d.tag;refs.cp.textContent=d.copy;
+    refs.rat.textContent=d.rat;refs.rev.textContent=d.rev+' reviews';refs.desc.textContent=d.desc;
+    refs.cal.textContent=d.cal+' kcal';refs.chips.innerHTML=d.ingr.map(x=>`<span class="scr-chip">${x}</span>`).join('');
+    refs.price.textContent=d.price;refs.chef.textContent=d.chef;refs.cn.textContent=i+1;
+    scH.style.background=`radial-gradient(circle,${d.acc}26 0%,transparent 65%)`;
+    pRim.style.borderColor=`${d.acc}55`;bgN.textContent=idx;
+  }
+  function fs(d){stage.classList.add('xf');setTimeout(()=>{apD(d);stage.classList.remove('xf');},280);}
+
+  function ke(fw){return fw?[{transform:'translate(calc(-50% + 400px),calc(-50% + 160px)) scale(.38) rotate(26deg)',opacity:0,offset:0},{transform:'translate(calc(-50% + 175px),calc(-50% - 55px)) scale(.74) rotate(11deg)',opacity:.65,offset:.38},{transform:'translate(-50%,-50%) scale(1) rotate(0deg)',opacity:1,offset:1}]:[{transform:'translate(calc(-50% - 400px),calc(-50% + 160px)) scale(.38) rotate(-26deg)',opacity:0,offset:0},{transform:'translate(calc(-50% - 175px),calc(-50% - 55px)) scale(.74) rotate(-11deg)',opacity:.65,offset:.38},{transform:'translate(-50%,-50%) scale(1) rotate(0deg)',opacity:1,offset:1}];}
+  function kx(fw){return fw?[{transform:'translate(-50%,-50%) scale(1) rotate(0deg)',opacity:1,offset:0},{transform:'translate(calc(-50% - 185px),calc(-50% - 45px)) scale(.7) rotate(-14deg)',opacity:.5,offset:.52},{transform:'translate(calc(-50% - 410px),calc(-50% + 160px)) scale(.36) rotate(-27deg)',opacity:0,offset:1}]:[{transform:'translate(-50%,-50%) scale(1) rotate(0deg)',opacity:1,offset:0},{transform:'translate(calc(-50% + 185px),calc(-50% - 45px)) scale(.7) rotate(14deg)',opacity:.5,offset:.52},{transform:'translate(calc(-50% + 410px),calc(-50% + 160px)) scale(.36) rotate(27deg)',opacity:0,offset:1}];}
+  const AO={duration:680,easing:'cubic-bezier(.4,0,.15,1)',fill:'forwards'};
+  const AOE={duration:800,easing:'cubic-bezier(.22,.68,0,1.1)',fill:'forwards'};
+
+  async function gT(next,fw=true){
+    if(busy||next===sc)return;busy=true;
+    plt.animate(kx(fw),AO);fs(DISHES[next]);
+    await plt.animate(kx(fw),AO).finished;
+    pImg.src=DISHES[next].img;plt.style.transform='';
+    const ea=plt.animate(ke(fw),AOE);await ea.finished;
+    plt.style.transform='translate(-50%,-50%) scale(1) rotate(0deg)';plt.style.opacity='1';
+    sc=next;uThumbs();busy=false;
+  }
+
+  const tCont=document.getElementById('scThumbs');
+  DISHES.forEach((d,i)=>{
+    const t=document.createElement('div');t.className='sct'+(i===0?' on':'');
+    t.innerHTML=`<div class="sct-img"><img src="${d.img}" alt="${d.a}" loading="lazy"></div><div class="sct-info"><div class="sct-name">${d.a} ${d.b}</div><div class="sct-tag">${d.tag}</div></div>`;
+    t.addEventListener('click',()=>gT(i,i>sc));hov(t);tCont.appendChild(t);
+  });
+  function uThumbs(){tCont.querySelectorAll('.sct').forEach((t,i)=>t.classList.toggle('on',i===sc));}
+
+  document.getElementById('sPrev').addEventListener('click',()=>gT((sc-1+DISHES.length)%DISHES.length,false));
+  document.getElementById('sNext').addEventListener('click',()=>gT((sc+1)%DISHES.length,true));
+  [document.getElementById('sPrev'),document.getElementById('sNext')].forEach(hov);
+
+  apD(DISHES[0]);pImg.src=DISHES[0].img;plt.style.opacity='0';
+  plt.style.transform='translate(calc(-50% + 380px),calc(-50% + 150px)) scale(.38) rotate(26deg)';
+  setTimeout(()=>{
+    const a=plt.animate([{transform:'translate(calc(-50% + 380px),calc(-50% + 150px)) scale(.38) rotate(26deg)',opacity:0},{transform:'translate(calc(-50% + 160px),calc(-50% - 52px)) scale(.78) rotate(10deg)',opacity:.75,offset:.42},{transform:'translate(-50%,-50%) scale(1) rotate(0deg)',opacity:1}],{duration:1100,easing:'cubic-bezier(.22,.68,0,1.08)',fill:'forwards'});
+    a.finished.then(()=>{plt.style.transform='translate(-50%,-50%) scale(1) rotate(0deg)';plt.style.opacity='1';});
+  },380);
+
+  let at=setInterval(()=>document.getElementById('sNext').click(),6500);
+  document.getElementById('sc').addEventListener('mouseenter',()=>clearInterval(at));
+  document.getElementById('sc').addEventListener('mouseleave',()=>{clearInterval(at);at=setInterval(()=>document.getElementById('sNext').click(),6500);});
+  document.addEventListener('keydown',e=>{if(curPage!=='land')return;if(e.key==='ArrowRight')document.getElementById('sNext').click();if(e.key==='ArrowLeft')document.getElementById('sPrev').click();});
+})();
+
+/* ══════════════════════════════
+   FAVORITES STATE
+══════════════════════════════ */
+let favs=new Set();
+function updateFavUI(){
+  const n=favs.size;
+  document.getElementById('favN').textContent=n;
+  document.getElementById('favCount').textContent=n+' item'+(n!==1?'s':'')+' saved';
+  // update all fav buttons in list
+  document.querySelectorAll('.dr-fav').forEach(btn=>{
+    const id=parseInt(btn.dataset.id);
+    btn.classList.toggle('favd',favs.has(id));
+    btn.textContent=favs.has(id)?'♥':'♡';
+  });
+  // update plate fav btn
+  const pf=document.getElementById('mpFav');
+  if(pf){const id=parseInt(pf.dataset.id);pf.classList.toggle('favd',favs.has(id));}
+  renderFavOverlay();
+}
+function toggleFav(id){if(favs.has(id))favs.delete(id);else favs.add(id);updateFavUI();}
+
+function renderFavOverlay(){
+  const list=document.getElementById('favList');
+  list.innerHTML='';
+  const saved=DISHES.filter(d=>favs.has(d.id));
+  if(!saved.length){
+    list.innerHTML=`<div class="fov-empty"><div class="fe-ico">♡</div><p>No favourites yet. Browse the menu and tap ♡ on any dish to save it here.</p></div>`;
+    return;
+  }
+  saved.forEach(d=>{
+    const item=document.createElement('div');item.className='fov-item';
+    item.innerHTML=`<div class="fov-th"><img src="${d.img}" alt="${d.a}"></div><div class="fov-info"><div class="fov-dname">${d.a} ${d.b}</div><div class="fov-dcat">${d.tag} · ${d.cat}</div></div><div class="fov-dprice">${d.price}</div><button class="fov-rm" data-id="${d.id}">♥</button>`;
+    item.querySelector('.fov-rm').addEventListener('click',e=>{toggleFav(parseInt(e.currentTarget.dataset.id));});
+    list.appendChild(item);
+  });
+}
+
+document.getElementById('openFav').addEventListener('click',()=>{document.getElementById('fav-overlay').classList.add('open');});hov(document.getElementById('openFav'));
+document.getElementById('favClose').addEventListener('click',()=>{document.getElementById('fav-overlay').classList.remove('open');});hov(document.getElementById('favClose'));
+document.getElementById('favClear').addEventListener('click',()=>{favs.clear();updateFavUI();});
+document.getElementById('fav-overlay').addEventListener('click',e=>{if(e.target===e.currentTarget)e.currentTarget.classList.remove('open');});
+
+/* ══════════════════════════════
+   MENU PAGE ENGINE
+══════════════════════════════ */
+const MCATS=[{id:'breakfast',label:'Breakfast'},{id:'lunch',label:'Lunch'},{id:'dinner',label:'Dinner'},{id:'salads',label:'Salads'},{id:'drinks',label:'Drinks'},{id:'desserts',label:'Desserts'}];
+const MALL=[
+  /* ── BREAKFAST ── */
+  {id:10,cat:'breakfast',a:'Smoothie',b:'Bowl',tag:'Vegan',tc:'#7bc67e',acc:'#c47eb5',rat:4.6,rev:527,cal:310,prep:8,price:'NPR 620',chef:'Chef Puja Rana',img:'https://media.base44.com/images/public/69b9933ee84cb00030210c12/779859261_generated_image.png',desc:'Açaí & dragon fruit blend, tropical fruits, granola & chia seeds.',ingr:['Açaí','Dragon Fruit','Granola','Chia','Honey'],sort:['all','veg','popular']},
+  {id:11,cat:'breakfast',a:'Avocado',b:'Toast',tag:'Healthy',tc:'#e8c97e',acc:'#a8d170',rat:4.5,rev:210,cal:380,prep:12,price:'NPR 480',chef:'Chef Sita Gurung',img:'https://media.base44.com/images/public/69b9933ee84cb00030210c12/ab1fc3da6_generated_image.png',desc:'Sourdough toast with smashed avocado, poached egg, micro herbs & chilli flakes.',ingr:['Sourdough','Avocado','Poached Egg','Micro Herbs'],sort:['all','veg','popular']},
+  {id:12,cat:'breakfast',a:'Farm',b:'Omelette',tag:'Non-Veg',tc:'#e8896a',acc:'#e8896a',rat:4.4,rev:180,cal:420,prep:15,price:'NPR 520',chef:'Chef Rajan Sharma',img:'https://media.base44.com/images/public/69b9933ee84cb00030210c12/c07d9e559_generated_image.png',desc:'Three-egg omelette with seasonal vegetables, fresh herbs & mountain cheese.',ingr:['Eggs','Seasonal Veg','Mountain Cheese','Herbs'],sort:['all','non-veg']},
+  /* ── LUNCH ── */
+  {id:1,cat:'lunch',a:'Salmon',b:'Bowl',tag:'Signature',tc:'#e8c97e',acc:'#4ecdc4',rat:4.8,rev:312,cal:480,prep:18,price:'NPR 850',chef:'Chef Rajan Sharma',img:'https://media.base44.com/images/public/69b9933ee84cb00030210c12/c07d9e559_generated_image.png',desc:'Wild-caught salmon over seasoned rice with avocado, edamame & sesame miso.',ingr:['Salmon','Avocado','Edamame','Sushi Rice','Sesame Miso'],sort:['all','non-veg','popular']},
+  {id:5,cat:'lunch',a:'Truffle',b:'Chicken',tag:'Premium',tc:'#c8a85c',acc:'#c8a85c',rat:4.9,rev:189,cal:540,prep:25,price:'NPR 1,100',chef:'Chef Rajan Sharma',img:'https://media.base44.com/images/public/69b9933ee84cb00030210c12/6ae22d7e0_generated_image.png',desc:'Pan-seared free-range chicken with black truffle mushroom cream & asparagus.',ingr:['Free-range Chicken','Black Truffle','Asparagus','Cream'],sort:['all','non-veg','premium','popular']},
+  {id:13,cat:'lunch',a:'Veggie',b:'Risotto',tag:'Veg',tc:'#7bc67e',acc:'#7bc67e',rat:4.6,rev:145,cal:420,prep:22,price:'NPR 780',chef:'Chef Sita Gurung',img:'https://media.base44.com/images/public/69b9933ee84cb00030210c12/779859261_generated_image.png',desc:'Wild mushroom risotto with parmesan, truffle oil & fresh herbs.',ingr:['Arborio Rice','Wild Mushroom','Parmesan','Truffle Oil'],sort:['all','veg']},
+  /* ── DINNER ── */
+  {id:2,cat:'dinner',a:'Lamb',b:'Steak',tag:"Chef's Special",tc:'#c8a85c',acc:'#e8896a',rat:4.9,rev:218,cal:720,prep:35,price:'NPR 1,450',chef:'Chef Arjun Thapa',img:'https://media.base44.com/images/public/69b9933ee84cb00030210c12/6e4912ae1_generated_image.png',desc:'Slow-braised Himalayan lamb with golden roasted potatoes & rosemary jus.',ingr:['Himalayan Lamb','Potato','Rosemary','Red Wine Jus'],sort:['all','non-veg','premium','popular']},
+  {id:6,cat:'dinner',a:'Truffle',b:'Chicken',tag:'Premium',tc:'#c8a85c',acc:'#c8a85c',rat:4.9,rev:189,cal:540,prep:25,price:'NPR 1,100',chef:'Chef Rajan Sharma',img:'https://media.base44.com/images/public/69b9933ee84cb00030210c12/6ae22d7e0_generated_image.png',desc:'Pan-seared free-range chicken, black truffle mushroom cream & asparagus.',ingr:['Free-range Chicken','Black Truffle','Asparagus','Cream'],sort:['all','non-veg','premium']},
+  {id:14,cat:'dinner',a:'Mushroom',b:'Wellington',tag:'Veg',tc:'#7bc67e',acc:'#7bc67e',rat:4.7,rev:134,cal:580,prep:40,price:'NPR 1,200',chef:'Chef Sita Gurung',img:'https://media.base44.com/images/public/69b9933ee84cb00030210c12/ab1fc3da6_generated_image.png',desc:'Portobello mushroom en croûte with spinach, chestnuts & red wine sauce.',ingr:['Portobello','Puff Pastry','Spinach','Chestnuts'],sort:['all','veg']},
+  /* ── SALADS ── */
+  {id:3,cat:'salads',a:'Garden',b:'Salad',tag:'Farm Fresh',tc:'#7bc67e',acc:'#7bc67e',rat:4.7,rev:405,cal:220,prep:10,price:'NPR 550',chef:'Chef Sita Gurung',img:'https://media.base44.com/images/public/69b9933ee84cb00030210c12/ab1fc3da6_generated_image.png',desc:'Seasonal organic greens, edible flowers, microgreens & house herb vinaigrette.',ingr:['Seasonal Greens','Edible Flowers','Microgreens','Vinaigrette'],sort:['all','veg','popular']},
+  {id:15,cat:'salads',a:'Caesar',b:'Classic',tag:'Popular',tc:'#e8c97e',acc:'#e8c97e',rat:4.6,rev:298,cal:310,prep:12,price:'NPR 490',chef:'Chef Rajan Sharma',img:'https://media.base44.com/images/public/69b9933ee84cb00030210c12/c07d9e559_generated_image.png',desc:'Romaine hearts, house caesar dressing, parmesan crisp & sourdough croutons.',ingr:['Romaine','Caesar Dressing','Parmesan','Croutons'],sort:['all','popular']},
+  {id:16,cat:'salads',a:'Grilled',b:'Chicken Salad',tag:'Non-Veg',tc:'#e8896a',acc:'#e8896a',rat:4.7,rev:176,cal:380,prep:18,price:'NPR 650',chef:'Chef Arjun Thapa',img:'https://media.base44.com/images/public/69b9933ee84cb00030210c12/6ae22d7e0_generated_image.png',desc:'Grilled free-range chicken, mixed greens, cherry tomatoes & honey mustard.',ingr:['Grilled Chicken','Mixed Greens','Cherry Tomato','Honey Mustard'],sort:['all','non-veg','popular']},
+  /* ── DRINKS ── */
+  {id:7,cat:'drinks',a:'Mango',b:'Lassi',tag:'Non-Alcoholic',tc:'#7bc67e',acc:'#c47eb5',rat:4.7,rev:412,cal:180,prep:5,price:'NPR 280',chef:'Chef Puja Rana',img:'https://media.base44.com/images/public/69b9933ee84cb00030210c12/779859261_generated_image.png',desc:'Fresh mango, yoghurt, cardamom & rose water — chilled and creamy.',ingr:['Fresh Mango','Yoghurt','Cardamom','Rose Water'],sort:['all','non-alcoholic','popular']},
+  {id:17,cat:'drinks',a:'Green',b:'Detox',tag:'Non-Alcoholic',tc:'#7bc67e',acc:'#7bc67e',rat:4.6,rev:224,cal:90,prep:5,price:'NPR 320',chef:'Chef Puja Rana',img:'https://media.base44.com/images/public/69b9933ee84cb00030210c12/ab1fc3da6_generated_image.png',desc:'Cold-pressed cucumber, spinach, lemon, ginger & mint.',ingr:['Cucumber','Spinach','Lemon','Ginger','Mint'],sort:['all','non-alcoholic','veg']},
+  {id:18,cat:'drinks',a:'Signature',b:'Cocktail',tag:'Alcoholic',tc:'#c8a85c',acc:'#c8882a',rat:4.8,rev:318,cal:160,prep:8,price:'NPR 650',chef:'Bar Team',img:'https://media.base44.com/images/public/69b9933ee84cb00030210c12/c07d9e559_generated_image.png',desc:'House blend of premium spirits, fresh citrus, herbs & artisan bitters.',ingr:['Premium Spirits','Fresh Citrus','Herbs','Artisan Bitters'],sort:['all','alcoholic','popular']},
+  {id:19,cat:'drinks',a:'Himalayan',b:'Whisky Sour',tag:'Alcoholic',tc:'#c8a85c',acc:'#c8882a',rat:4.9,rev:188,cal:190,prep:8,price:'NPR 750',chef:'Bar Team',img:'https://media.base44.com/images/public/69b9933ee84cb00030210c12/6ae22d7e0_generated_image.png',desc:'Himalayan single malt, lemon juice, honey syrup, egg white & angostura.',ingr:['Himalayan Single Malt','Lemon','Honey Syrup','Egg White'],sort:['all','alcoholic']},
+  {id:20,cat:'drinks',a:'Craft',b:'Beer',tag:'Alcoholic',tc:'#e8896a',acc:'#c8882a',rat:4.5,rev:156,cal:210,prep:2,price:'NPR 480',chef:'Bar Team',img:'https://media.base44.com/images/public/69b9933ee84cb00030210c12/6e4912ae1_generated_image.png',desc:'Locally brewed Nepal craft beer — fresh, hoppy & cold on tap.',ingr:['Craft Beer','Locally Brewed','Nepal Hops'],sort:['all','alcoholic']},
+  {id:21,cat:'drinks',a:'Hibiscus',b:'Cooler',tag:'Non-Alcoholic',tc:'#a855f7',acc:'#c47eb5',rat:4.6,rev:142,cal:80,prep:5,price:'NPR 240',chef:'Chef Puja Rana',img:'https://media.base44.com/images/public/69b9933ee84cb00030210c12/779859261_generated_image.png',desc:'Hibiscus tea, sparkling water, lime & a hint of rose syrup.',ingr:['Hibiscus Tea','Sparkling Water','Lime','Rose Syrup'],sort:['all','non-alcoholic']},
+  /* ── DESSERTS ── */
+  {id:8,cat:'desserts',a:'Açaí',b:'Delight',tag:'Vegan',tc:'#a855f7',acc:'#c47eb5',rat:4.7,rev:302,cal:280,prep:10,price:'NPR 520',chef:'Chef Puja Rana',img:'https://media.base44.com/images/public/69b9933ee84cb00030210c12/779859261_generated_image.png',desc:'Chilled açaí bowl with seasonal fruits and coconut cream.',ingr:['Açaí','Coconut Cream','Seasonal Fruits','Granola'],sort:['all','veg']},
+  {id:9,cat:'desserts',a:'Chocolate',b:'Lava Cake',tag:'Premium',tc:'#c8a85c',acc:'#c8a85c',rat:4.8,rev:98,cal:390,prep:15,price:'NPR 780',chef:'Chef Arjun Thapa',img:'https://media.base44.com/images/public/69b9933ee84cb00030210c12/6ae22d7e0_generated_image.png',desc:'Dark chocolate lava cake with salted caramel & vanilla gelato.',ingr:['Dark Chocolate','Caramel','Gelato','Sea Salt'],sort:['all','premium']},
+  {id:22,cat:'desserts',a:'Mango',b:'Panna Cotta',tag:'Popular',tc:'#e8c97e',acc:'#e8c97e',rat:4.7,rev:201,cal:310,prep:10,price:'NPR 580',chef:'Chef Puja Rana',img:'https://media.base44.com/images/public/69b9933ee84cb00030210c12/ab1fc3da6_generated_image.png',desc:'Local mango gel, silky vanilla cream & toasted coconut flakes.',ingr:['Local Mango','Vanilla Cream','Coconut','Gelatin'],sort:['all','veg','popular']},
+];
+const FPILLS={
+  breakfast:[
+    {l:'All',  s:'all'},
+    {l:'Veg',  s:'veg'},
+    {l:'Non-Veg', s:'non-veg'},
+    {l:'Popular', s:'popular'}
+  ],
+  lunch:[
+    {l:'All',    s:'all'},
+    {l:'Veg',    s:'veg'},
+    {l:'Non-Veg',s:'non-veg'},
+    {l:'Premium',s:'premium'},
+    {l:'Popular',s:'popular'}
+  ],
+  dinner:[
+    {l:'All',    s:'all'},
+    {l:'Veg',    s:'veg'},
+    {l:'Non-Veg',s:'non-veg'},
+    {l:'Premium',s:'premium'}
+  ],
+  salads:[
+    {l:'All',    s:'all'},
+    {l:'Veg',    s:'veg'},
+    {l:'Non-Veg',s:'non-veg'},
+    {l:'Popular',s:'popular'}
+  ],
+  drinks:[
+    {l:'All',         s:'all'},
+    {l:'Alcoholic',   s:'alcoholic'},
+    {l:'Non-Alcoholic',s:'non-alcoholic'},
+    {l:'Popular',     s:'popular'}
+  ],
+  desserts:[
+    {l:'All',    s:'all'},
+    {l:'Veg',    s:'veg'},
+    {l:'Premium',s:'premium'},
+    {l:'Popular',s:'popular'}
+  ]
+};
+
+let mCat='lunch',mIdx=0,mFilt='all',catD=[],mReady=false;
+
+function menuBoot(){
+  if(mReady)return;mReady=true;
+  // tabs
+  const tEl=document.getElementById('mTabs');
+  MCATS.forEach(c=>{
+    const b=document.createElement('button');b.className='mtab'+(c.id===mCat?' on':'');
+    b.textContent=c.label;b.dataset.c=c.id;
+    b.addEventListener('click',()=>mSwitch(c.id));hov(b);tEl.appendChild(b);
+  });
+  [document.getElementById('mArrL'),document.getElementById('mArrR')].forEach(hov);
+  document.getElementById('mArrL').addEventListener('click',()=>{const p=(mIdx-1+catD.length)%catD.length;mSel(p);document.querySelectorAll('.dr')[p]?.scrollIntoView({behavior:'smooth',block:'nearest'});});
+  document.getElementById('mArrR').addEventListener('click',()=>{const n=(mIdx+1)%catD.length;mSel(n);document.querySelectorAll('.dr')[n]?.scrollIntoView({behavior:'smooth',block:'nearest'});});
+  document.getElementById('mrSorts').addEventListener('click',e=>{
+    const b=e.target.closest('.mr-sort');if(!b)return;
+    document.querySelectorAll('.mr-sort').forEach(x=>x.classList.remove('on'));
+    b.classList.add('on');
+    mFilt=b.dataset.s;
+    catD=MALL.filter(d=>d.cat===mCat&&(mFilt==='all'||d.sort.includes(mFilt)));
+    if(!catD.length)catD=MALL.filter(d=>d.cat===mCat);
+    // sync left pills too
+    document.querySelectorAll('.ml-pill').forEach(x=>x.classList.toggle('on',x.dataset.s===mFilt));
+    mIdx=0;mBuildList();mRender(catD[0],false);
+  });
+  document.getElementById('mpFav').addEventListener('click',()=>{const id=parseInt(document.getElementById('mpFav').dataset.id);toggleFav(id);});hov(document.getElementById('mpFav'));
+  let mtx=0;
+  document.getElementById('mcenter').addEventListener('touchstart',e=>{mtx=e.touches[0].clientX;},{passive:true});
+  document.getElementById('mcenter').addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-mtx;if(Math.abs(dx)>50){dx<0?document.getElementById('mArrR').click():document.getElementById('mArrL').click();}},{passive:true});
+  document.addEventListener('keydown',e=>{if(curPage!=='menu')return;if(e.key==='ArrowRight'||e.key==='ArrowDown')document.getElementById('mArrR').click();if(e.key==='ArrowLeft'||e.key==='ArrowUp')document.getElementById('mArrL').click();});
+  mSwitch('lunch');
+}
+
+function mSwitch(cat){
+  mCat=cat;mIdx=0;mFilt='all';
+  document.querySelectorAll('.mtab').forEach(t=>t.classList.toggle('on',t.dataset.c===cat));
+  catD=MALL.filter(d=>d.cat===cat);
+  // Swap full atmosphere class — drives ALL CSS variable overrides
+  const pgm=document.getElementById('pg-menu');
+  pgm.className=pgm.className.replace(/\bcat-\w+/g,'').trim()+' cat-'+cat;
+  // Reset right-panel sort to 'all'
+  document.querySelectorAll('.mr-sort').forEach(x=>x.classList.toggle('on',x.dataset.s==='all'));
+  mBuildPills(cat);mBuildList();mRender(catD[0],true);
+}
+
+function mBuildPills(cat){
+  const p=document.getElementById('mlPills');p.innerHTML='';
+  const pills=FPILLS[cat]||[{l:'All',s:'all'}];
+  pills.forEach((pill,i)=>{
+    const b=document.createElement('button');
+    b.className='ml-pill'+(i===0?' on':'');
+    b.textContent=pill.l;
+    b.dataset.s=pill.s;
+    b.addEventListener('click',()=>{
+      p.querySelectorAll('.ml-pill').forEach(x=>x.classList.remove('on'));
+      b.classList.add('on');
+      // also filter the right list
+      mFilt=pill.s;
+      catD=MALL.filter(d=>d.cat===mCat&&(mFilt==='all'||d.sort.includes(mFilt)));
+      if(!catD.length)catD=MALL.filter(d=>d.cat===mCat);
+      mIdx=0;mBuildList();mRender(catD[0],false);
+    });
+    hov(b);p.appendChild(b);
+  });
+}
+
+function mBuildList(){
+  const list=document.getElementById('mrList');list.innerHTML='';
+  document.getElementById('mrTotal').textContent=catD.length;
+  catD.forEach((d,i)=>{
+    const row=document.createElement('div');row.className='dr'+(i===mIdx?' sel':'');
+    const isFav=favs.has(d.id);
+    row.innerHTML=`
+      <div class="dr-th"><img src="${d.img}" alt="${d.a}" loading="lazy"></div>
+      <div class="dr-info">
+        <div class="dr-tag" style="color:${d.tc}">${d.tag}</div>
+        <div class="dr-name">${d.a} ${d.b}</div>
+        <div class="dr-desc">${d.desc}</div>
+      </div>
+      <div class="dr-meta">
+        <div class="dr-price">${d.price}</div>
+        <div class="dr-stars">${'★'.repeat(Math.round(d.rat))}${'☆'.repeat(5-Math.round(d.rat))}</div>
+        <div class="dr-kcal">${d.cal} kcal</div>
+      </div>
+      <button class="dr-fav ${isFav?'favd':''}" data-id="${d.id}">${isFav?'♥':'♡'}</button>`;
+    row.addEventListener('click',()=>mSel(i));
+    row.querySelector('.dr-fav').addEventListener('click',e=>{e.stopPropagation();toggleFav(parseInt(e.currentTarget.dataset.id));});
+    hov(row);list.appendChild(row);
+  });
+  document.getElementById('mrActive').textContent=mIdx+1;
+}
+
+function mSel(idx){if(idx===mIdx)return;mIdx=idx;document.getElementById('mrActive').textContent=idx+1;document.querySelectorAll('.dr').forEach((r,i)=>r.classList.toggle('sel',i===idx));mRender(catD[idx],false);}
+
+function mRender(d,instant){
+  if(!d)return;
+  const w=document.getElementById('mpw');
+  const doR=()=>{
+    document.getElementById('mdImg').src=d.img;
+    document.getElementById('mpRim').style.borderColor=d.acc+'65';
+    document.getElementById('mHalo').style.background=`radial-gradient(circle,${d.acc}35 0%,transparent 70%)`;
+    document.getElementById('mcBw').textContent=d.a;
+    // fav btn on plate
+    const pf=document.getElementById('mpFav');
+    pf.dataset.id=d.id;pf.classList.toggle('favd',favs.has(d.id));
+    // bottom strip
+    document.getElementById('mcsDot').style.background=d.tc;
+    document.getElementById('mcsTag').textContent=d.tag;
+    document.getElementById('mcsName').textContent=`${d.a} ${d.b}`;
+    document.getElementById('mcsChef').textContent=d.chef;
+    // left panel
+    document.getElementById('mlCtag').textContent=MCATS.find(c=>c.id===mCat)?.label||'';
+    document.getElementById('mlName').innerHTML=`${d.a}<em>${d.b}</em>`;
+    document.getElementById('mlDesc').textContent=d.desc;
+    document.getElementById('mlRat').textContent=d.rat;
+    document.getElementById('mlCal').textContent=d.cal;
+    document.getElementById('mlTime').textContent=d.prep;
+    document.getElementById('mlRevs').textContent=d.rev;
+    document.getElementById('mlPrice').textContent=d.price;
+    document.getElementById('mlChips').innerHTML=d.ingr.map(x=>`<span class="ml-chip">${x}</span>`).join('');
+    w.classList.remove('sw');w.style.animation='none';w.offsetHeight;w.style.animation='';
+    w.classList.add('pa');setTimeout(()=>w.classList.remove('pa'),580);
+  };
+  if(instant){doR();}else{w.classList.add('sw');setTimeout(doR,160);}
+}
+
+
+
+/* ══ DUAL-WORLD HERO ══ */
+(function(){
+  var W = 'rest', busy = false;
+  var curtain = document.getElementById('hcurtain');
+  var btnR = document.getElementById('htoR');
+  var btnB = document.getElementById('htoB');
+  var pill = document.getElementById('htpill');
+
+  function sz(btn){
+    pill.style.width  = btn.offsetWidth  + 'px';
+    pill.style.height = btn.offsetHeight + 'px';
+    pill.style.left   = btn.offsetLeft   + 'px';
+    pill.style.transform = 'none';
+  }
+  setTimeout(function(){ sz(btnR); }, 200);
+
+  function sw(id,cls){ var el=document.getElementById(id); if(el){el.className=cls;} }
+  function tog(id,on){
+    var el=document.getElementById(id);
+    if(!el) return;
+    el.classList.toggle('on',on);
+    el.classList.toggle('off',!on);
+  }
+  function toggleClass(el,on,cn){ el && el.classList.toggle(cn,on); }
+
+  function switchTo(to){
+    if(to===W) return;
+    W = to;
+    var bar = (to==='bar');
+
+    curtain.className='go';
+
+    setTimeout(function(){
+      document.body.classList.toggle('bm', bar);
+      if(window.setCarouselWorld) window.setCarouselWorld(bar?'bar':'rest');
+
+      var pgOverlay = document.getElementById('bm-overlay');
+      if(!pgOverlay){
+        pgOverlay = document.createElement('div');
+        pgOverlay.id = 'bm-overlay';
+        pgOverlay.style.cssText = 'position:fixed;inset:0;z-index:7000;pointer-events:none;opacity:0;transition:opacity .5s ease;';
+        document.body.appendChild(pgOverlay);
+      }
+      pgOverlay.style.background = bar ? 'rgba(14,10,4,.22)' : 'rgba(6,14,9,.22)';
+      pgOverlay.style.opacity = '1';
+      setTimeout(function(){ pgOverlay.style.opacity = '0'; }, 600);
+
+      document.getElementById('hwR').style.opacity = bar?'0':'1';
+      document.getElementById('hwB').style.opacity = bar?'1':'0';
+
+      if(bar){
+        document.getElementById('hg1').textContent='The Longest Bar    The Longest Bar    The Longest Bar   ';
+        document.getElementById('hg2').textContent='Nepal    Cocktails    Live Music    Nepal    Cocktails   ';
+        document.getElementById('hg3').textContent='Live Music    Amber Spirits    Open Nightly    Live Music   ';
+      } else {
+        document.getElementById('hg1').textContent='Fresh Elements    Fresh Elements    Fresh Elements   ';
+        document.getElementById('hg2').textContent='Restaurant    Pokhara    Garden Dining    Restaurant    Pokhara   ';
+        document.getElementById('hg3').textContent='Fresh Food    No MSG    Organic    Fresh Food    No MSG   ';
+      }
+
+      var hr=document.querySelector('.hw-r'), hb=document.querySelector('.hw-b');
+      if(hr){ hr.classList.toggle('on',!bar); hr.classList.toggle('off',bar); }
+      if(hb){ hb.classList.toggle('on',bar);  hb.classList.toggle('off',!bar); }
+
+      tog('hswR',!bar); tog('hswB',bar);
+
+      document.getElementById('hept').textContent = bar
+        ? 'Open Nightly · Nepal’s Longest Bar'
+        : 'Open Now · Street 16, Lakeside Pokhara';
+
+      ['A','B','C','D'].forEach(function(l){
+        tog('sr'+l,!bar); tog('sb'+l,bar);
+      });
+
+      btnR.classList.toggle('on',!bar);
+      btnB.classList.toggle('on',bar);
+      sz(bar?btnB:btnR);
+
+    }, 430);
+
+    setTimeout(function(){ curtain.className=''; }, 900);
+  }
+
+  btnR.addEventListener('click', function(){ switchTo('rest'); });
+  btnB.addEventListener('click', function(){ switchTo('bar');  });
+
+  [btnR, btnB].forEach(function(b){
+    b.addEventListener('mouseenter', function(){ C2.style.width='44px'; C2.style.height='44px'; });
+    b.addEventListener('mouseleave', function(){ C2.style.width='30px'; C2.style.height='30px'; });
+  });
+
+})();
+/* ══ END DUAL WORLD ══ */
+
+/* ══ HERO IMAGE MOSAIC AUTO-SHUFFLE ══ */
+(function(){
+  var CDN = 'https://media.base44.com/images/public/69b9933ee84cb00030210c12/';
+
+  var restImgs = [
+    '6e4912ae1_generated_image.png',
+    'c07d9e559_generated_image.png',
+    'ab1fc3da6_generated_image.png',
+    '779859261_generated_image.png',
+    '6ae22d7e0_generated_image.png',
+  ];
+  var barImgs = [
+    '6ae22d7e0_generated_image.png',
+    '6e4912ae1_generated_image.png',
+    'c07d9e559_generated_image.png',
+  ];
+
+  var imgEl  = document.getElementById('hImgSrc');
+  var dotsEl = document.getElementById('hDots');
+  var curSet = restImgs;
+  var curIdx = 0;
+  var timer  = null;
+
+  function buildDots(){
+    dotsEl.innerHTML='';
+    curSet.forEach(function(_,i){
+      var d=document.createElement('div');
+      d.className='h-dot'+(i===0?' on':'');
+      dotsEl.appendChild(d);
+    });
+  }
+
+  function updateDots(){
+    dotsEl.querySelectorAll('.h-dot').forEach(function(d,i){
+      d.classList.toggle('on',i===curIdx);
+    });
+  }
+
+  function swap(){
+    curIdx=(curIdx+1)%curSet.length;
+    imgEl.style.opacity='0';
+    setTimeout(function(){
+      imgEl.src=CDN+curSet[curIdx];
+      imgEl.onload=function(){ imgEl.style.opacity='1'; imgEl.onload=null; };
+    },550);
+    updateDots();
+  }
+
+  function startTimer(){ clearInterval(timer); timer=setInterval(swap,4500); }
+
+  window.setCarouselWorld=function(world){
+    clearInterval(timer);
+    curSet=world==='bar'?barImgs:restImgs;
+    curIdx=0;
+    imgEl.style.opacity='0';
+    setTimeout(function(){
+      imgEl.src=CDN+curSet[0];
+      imgEl.onload=function(){ imgEl.style.opacity='1'; imgEl.onload=null; };
+    },300);
+    buildDots();
+    startTimer();
+  };
+
+  buildDots();
+  startTimer();
+})();
+/* ══ END MOSAIC SHUFFLE ══ */
+
+</script>
+</body>
+</html>
